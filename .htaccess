@@ -1,0 +1,32 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# hirotaka.net/travel へのアクセスを travel.hirotaka.net に転送
+RewriteCond %{HTTP_HOST} ^(www\.)?hirotaka\.net$ [NC]
+RewriteRule ^travel/(.*)$ https://travel.hirotaka.net/$1 [L,R=301]
+</IfModule>
+
+RewriteEngine on
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME}\.php -f
+# RewriteRule ^(.*)$ $1.php [L]
+
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME}\.html -f
+# RewriteRule ^(.*)$ $1.html [L]
+
+# RewriteCond %{THE_REQUEST} ^.*\.(html)
+# RewriteRule ^(.*)\.(html)$ http://www.example.com/$1 [R=301]
+
+
+# ファイルアップロード上限を 50MB に設定
+php_value upload_max_filesize 50M
+php_value post_max_size 50M
+php_value memory_limit 128M
+php_value max_execution_time 300
+php_value max_input_time 300
+
+
+AddType application/x-httpd-php .php .html

@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+**/.DS_Store
+._*
+
+# Node / Build
+node_modules/
+*.log
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.*
+admin/data/users.json
+admin/data/tokens.json
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo

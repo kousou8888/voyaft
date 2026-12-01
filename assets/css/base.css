@@ -1,0 +1,224 @@
+/* assets/css/base.css */
+
+/* =========================================
+   1. 変数定義 (色やフォントを一括管理)
+   ========================================= */
+:root {
+    --text-color: #333;       /* 基本の文字色 */
+    --bg-color: #fff;         /* 背景色 */
+    --accent-color: #007bff;  /* アクセントカラー（青） */
+    --gray-color: #f4f4f4;    /* 薄いグレー（背景用） */
+    --font-base: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    --max-width: 1050px;      /* コンテンツの最大幅 */
+}
+
+/* =========================================
+   2. リセット & 基本設定
+   ========================================= */
+* {
+    box-sizing: border-box; /* 線の太さや余白を幅に含める設定 */
+}
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+a {
+    display: block;
+    text-decoration: none;
+    color: var(--link-color);
+    transition: 0.3s;
+}
+
+a:hover {
+    opacity: 0.7;
+}
+
+img {
+    max-width: 100%; /* 画像が親要素からはみ出さないようにする */
+    height: auto;
+    vertical-align: bottom;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+button, input, select, textarea {
+  font-family: inherit;
+  line-height: inherit;
+  font-size: inherit; /* フォントサイズも継承させたい場合 */
+}
+button{
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+        outline: none;
+        padding: 0;
+        appearance: none;
+}
+/* テキスト・リスト */
+p {
+    margin: 0 0 1em 0;
+    line-height: 1.8;
+}
+ul, ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+dl, dt, dd {
+    margin: 0;
+    padding: 0;
+}
+/* 画像 */
+img {
+    max-width: 100%;
+    vertical-align: bottom;
+    height: auto;
+}
+/* 見出し */
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    padding: 0;
+    font-weight: bold;
+}
+/* フォームバグ対策 */
+textarea {
+    font-family: sans-serif;
+}
+
+/* =========================================
+   3. 共通レイアウトクラス
+   ========================================= */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto; /* 中央寄せ */
+    padding: 0 20px; /* スマホで見ても端がくっつかないように */
+}
+
+/* =========================================
+   4. ヘッダー (Header)
+   ========================================= */
+header {
+    /* Removed color override */
+}
+header a {
+    /* Removed color override */
+}
+header img {
+    height: 38px;
+}
+.site-header {
+    background-color: var(--bg-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* うっすら影をつける */
+    padding: 15px 0;
+    position: sticky; /* スクロールしても上部に固定（任意） */
+    top: 0;
+    z-index: 100;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between; /* ロゴとメニューを左右に配置 */
+    align-items: center;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.site-header nav ul {
+    display: flex;
+    gap: 20px; /* メニュー間の余白 */
+}
+
+/* =========================================
+   5. フッター (Footer)
+   ========================================= */
+.site-footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.site-footer p {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.footer-logo img {
+    margin: 0 auto;
+}
+
+/* =========================================
+   6. 共通パーツ (Buttons etc.)
+   ========================================= */
+.btn {
+    display: inline-block;
+    padding: 10px 30px;
+    background-color: var(--accent-color);
+    color: #fff;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #0056b3; /* ホバー時に少し暗く */
+    opacity: 1;
+}
+
+
+
+/*=========================================
+   各ページヘッダー下部分
+   ========================================= */
+.page-header {
+    height: 40vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: radial-gradient(circle at center, #1a1f35 0%, #050510 80%);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+/* ヘッダータイトル（流れるグラデーションアニメーション） */
+.page-header h2 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    
+    background-image: linear-gradient(90deg, #050510 0%, #00ffff 25%, #ffffff 50%, #00ffff 75%, #050510 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    
+    animation: textGradientFlow 5s linear infinite;
+}
+.page-header p {
+    color: #8892b0;
+    margin-top: 10px;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.05em;
+    font-size: 1rem;
+}
+@keyframes textGradientFlow {
+    0% { background-position: 0% center; }
+    100% { background-position: -200% center; }
+}

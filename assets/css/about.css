@@ -1,0 +1,202 @@
+.about-page {
+    background-color: #000;
+    color: #fff;
+    /* overflow-x: hidden; ← これを削除または clip に変更 */
+    overflow-x: clip;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+    position: relative; /* 必要 */
+}
+
+/* --- 2. ヒーローセクション --- */
+.about-hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+    z-index: 2; /* Stickyより手前に */
+}
+
+.catchphrase {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+}
+
+.line-reveal {
+    display: block;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: textUp 1s ease forwards;
+}
+.line-reveal:nth-child(2) { animation-delay: 0.2s; }
+.line-reveal:nth-child(3) { animation-delay: 0.4s; }
+
+.sub-catch {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    color: #00ffff;
+    opacity: 0;
+    animation: fadeIn 1s ease 1s forwards;
+}
+
+.grid-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+}
+
+/* --- 3. コンセプト (Sticky Scroll) --- */
+.concept-scroll-container {
+    /* スクロールの距離を確保（画面3つ分） */
+    height: 300vh;
+    position: relative;
+    z-index: 1; /* 手前に表示 */
+    background-color: #000; /* 背景透過防止 */
+}
+
+.sticky-wrapper {
+    /* 画面上部に張り付く設定 */
+    position: -webkit-sticky; /* Safari用 */
+    position: sticky;
+    top: 0;
+    
+    /* 画面いっぱいの高さを確保 */
+    height: 100vh;
+    
+    /* 中身の配置 */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* 中央軸 */
+.axis-line {
+    position: absolute;
+    top: 0; /* 画面の一番上から */
+    left: 50%;
+    width: 1px;
+    height: 0%; /* JSで伸ばす */
+    background: #00ffff;
+    transform: translateX(-50%);
+    z-index: 1;
+    box-shadow: 0 0 10px #00ffff;
+    transition: height 0.1s linear;
+}
+
+/* 中央のシンボル */
+.center-symbol {
+    font-size: 10rem;
+    font-weight: 100;
+    color: #222;
+    z-index: 0;
+    transition: color 0.5s;
+    /* ヘッダー被り防止のため、少し位置を調整しても良いかも */
+    /* margin-top: 50px; */ 
+}
+.center-symbol.active {
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+/* テキストブロック */
+.concept-blocks {
+    position: absolute;
+    width: 80%;
+    max-width: 1000px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 2; /* 線より手前 */
+}
+
+.c-block {
+    width: 40%;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+.c-block.left { text-align: right; padding-right: 40px; }
+.c-block.right { text-align: left; padding-left: 40px; }
+
+.c-block.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.c-block h3 { font-size: 2rem; color: #00ffff; margin-bottom: 10px; }
+.c-block p { font-size: 1rem; line-height: 1.8; color: #ccc; }
+
+.concept-name-origin {
+    position: absolute;
+    bottom: 15%; /* 少し上に上げる（見切れ防止） */
+    text-align: center;
+    opacity: 0;
+    transition: 0.5s;
+}
+.concept-name-origin.visible { opacity: 1; }
+.brand-name { font-size: 3rem; letter-spacing: 0.5em; margin-top: 10px; }
+
+/* --- 4. 詳細テキスト --- */
+.concept-body-section {
+    padding: 100px 0;
+    background: #050505;
+    position: relative;
+    z-index: 2;
+}
+
+.highlight-text {
+    font-size: 1.5rem;
+    line-height: 2;
+    margin-bottom: 40px;
+    text-align: center;
+    color: rgba(255,255,255,0.2);
+    transition: color 0.5s ease;
+}
+.highlight-text.active { color: rgba(255,255,255,1); }
+
+/* --- 5. プロフィール --- */
+.profile-section {
+    padding: 150px 0;
+    background: #000;
+    border-top: 1px solid #222;
+    position: relative;
+    z-index: 2;
+}
+.profile-wrapper { display: flex; align-items: center; gap: 60px; }
+.profile-img-area { width: 40%; position: relative; }
+.profile-img-area img { width: 100%; filter: grayscale(100%); border-radius: 4px; transition: 0.5s; }
+.profile-img-area:hover img { filter: grayscale(0%); }
+.img-frame { position: absolute; top: -20px; left: -20px; width: 100%; height: 100%; border: 1px solid #00ffff; z-index: -1; }
+.profile-text-area { width: 60%; }
+.job-title { color: #00ffff; font-family: 'Courier New', monospace; margin-bottom: 10px; display:block;}
+.my-name { font-size: 2.5rem; margin-bottom: 30px; }
+.jp-name { font-size: 1.2rem; font-weight: normal; margin-left: 15px; color: #888; }
+.bio-text p { margin-bottom: 20px; line-height: 1.8; color: #ccc; }
+.skill-list h4 { margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+.skill-list ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 15px; }
+.skill-list li { background: #111; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; color: #aaa; border: 1px solid #333; }
+
+@keyframes textUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { to { opacity: 1; } }
+
+@media (max-width: 768px) {
+    .catchphrase { font-size: 2rem; }
+    .concept-scroll-container { height: 250vh; }
+    .c-block { width: 100%; text-align: center !important; padding: 0 !important; margin-bottom: 30px; }
+    .concept-blocks { flex-direction: column; top: 40%; }
+    .highlight-text { font-size: 1rem; }
+    .profile-wrapper { flex-direction: column; }
+    .profile-img-area, .profile-text-area { width: 100%; }
+}

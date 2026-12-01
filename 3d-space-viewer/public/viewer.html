@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Viewer Debug</title>
+  <!-- ReactやViteを一切通さず、Google公式の最新スクリプトを直接読み込む -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <style>
+    body { margin: 0; padding: 0; background-color: #555; color: white; font-family: sans-serif; }
+    model-viewer { width: 100vw; height: 100vh; display: block; background-color: #222; }
+    #status { position: absolute; top: 20px; left: 20px; background: rgba(0,0,0,0.9); padding: 20px; border-radius: 8px; z-index: 100; max-width: 400px; line-height: 1.5; border: 1px solid #fff; }
+  </style>
+</head>
+<body>
+  <div id="status">
+    <h3 style="margin-top:0">デバッグ専用画面</h3>
+    <p id="msg">⌛ 3Dモデルを読み込んでいます...</p>
+    <hr>
+    <p style="font-size: 0.8rem; color: #ccc;">
+      ※ここに「成功」と出ているのに背景の黒い画面しか見えない場合は、<br>
+      アップロードされた「models.glb」ファイル自体が空っぽであるか、<br>
+      間違った形式（別のファイルを名前だけ変えた等）になっています。
+    </p>
+  </div>
+
+  <model-viewer id="mv" src="./models/models.glb" camera-controls auto-rotate bounds="tight"></model-viewer>
+
+  <script>
+    const mv = document.getElementById('mv');
+    const msg = document.getElementById('msg');
+    
+    mv.addEventListener('load', () => {
+      msg.innerHTML = '✅ 読み込み成功！<br><br>これでも背景（黒色）しか見えない場合、プログラムやサーバーの問題ではなく、<b>.glbファイル自体のデータが空、または画面外の彼方に飛んでいる</b>ことが原因です。';
+      msg.style.color = '#4ade80';
+    });
+    
+    mv.addEventListener('error', (e) => {
+      msg.innerHTML = '❌ エラー発生！<br><br>ファイルが見つからないか、サーバーにブロックされています。<br>エラー詳細: ' + (e.detail && e.detail.type ? e.detail.type : '不明');
+      msg.style.color = '#f87171';
+    });
+  </script>
+</body>
+</html>
