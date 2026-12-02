@@ -1,16 +1,30 @@
 <?php
 // admin/auth.php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// 共通パス定数の読み込み（ドメイン外の config/・data/ を参照）
+require_once dirname(__DIR__, 2) . '/config/paths.php';
 
 // 定数：画像保存ディレクトリ
-define('UPLOAD_DIR', '../assets/images/');
+if (!defined('UPLOAD_DIR')) {
+    define('UPLOAD_DIR', dirname(__DIR__) . '/assets/images/');
+}
 
-// JSONデータのパス
-define('USER_FILE', __DIR__ . '/data/users.json');
-define('TOKEN_FILE', __DIR__ . '/data/tokens.json');
+// JSONデータのパス（ドメイン外の data/auth/ 配下）
+if (!defined('USER_FILE')) {
+    define('USER_FILE', AUTH_DATA_DIR . '/users.json');
+}
+if (!defined('TOKEN_FILE')) {
+    define('TOKEN_FILE', AUTH_DATA_DIR . '/tokens.json');
+}
 
 // 初期管理者作成（ファイルがない場合）
 if (!file_exists(USER_FILE)) {
+    if (!is_dir(AUTH_DATA_DIR)) {
+        mkdir(AUTH_DATA_DIR, 0755, true);
+    }
     $initialAdmin = [
         'admin' => [
             // パスワード: password123 (本番では変更必須)
@@ -61,8 +75,12 @@ function generate_reset_token($email) {
     return false;
 }
 
-// 安全なJSON保存
+// 安全なJSON保存（保存先ディレクトリが無ければ自動作成）
 function save_json($filepath, $data) {
+    $dir = dirname($filepath);
+    if (!is_dir($dir)) {
+        mkdir($dir, 0755, true);
+    }
     file_put_contents($filepath, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 }
 ?>

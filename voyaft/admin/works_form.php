@@ -2,7 +2,7 @@
 require 'auth.php';
 require_login();
 
-$jsonFile = __DIR__ . '/data/portfolio/works.json';
+$jsonFile = PORTFOLIO_DATA_DIR . '/works.json';
 $works = file_exists($jsonFile) ? json_decode(file_get_contents($jsonFile), true) : [];
 if (!$works) $works = [];
 

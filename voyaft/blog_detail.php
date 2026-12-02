@@ -7,7 +7,8 @@ include 'includes/header.php';
 // ==========================================
 // 1. データ読み込み・ロジック処理 (変更なし)
 // ==========================================
-$jsonFile = 'admin/data/portfolio/blog.json';
+require_once dirname(__DIR__) . '/config/paths.php';
+$jsonFile = PORTFOLIO_DATA_DIR . '/blog.json';
 $articles = [];
 if (file_exists($jsonFile)) {
     $articles = json_decode(file_get_contents($jsonFile), true);

@@ -5,7 +5,8 @@ include 'includes/header.php';
 
 // 1. JSONデータを読み込む
 // パスは環境に合わせて調整してください
-$jsonFile = 'admin/data/portfolio/works.json';
+require_once dirname(__DIR__) . '/config/paths.php';
+$jsonFile = PORTFOLIO_DATA_DIR . '/works.json';
 $worksData = [];
 if (file_exists($jsonFile)) {
     $worksData = json_decode(file_get_contents($jsonFile), true);

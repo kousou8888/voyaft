@@ -11,10 +11,10 @@ function count_json_items($path) {
     return is_array($data) ? count($data) : 0;
 }
 
-$works_count       = count_json_items(__DIR__ . '/data/portfolio/works.json');
-$blog_count        = count_json_items(__DIR__ . '/data/portfolio/blog.json');
-$models_count      = count_json_items(__DIR__ . '/data/portfolio/3d_models.json');
-$travel_blog_count = count_json_items(__DIR__ . '/data/travel/blog.json');
+$works_count       = count_json_items(PORTFOLIO_DATA_DIR . '/works.json');
+$blog_count        = count_json_items(PORTFOLIO_DATA_DIR . '/blog.json');
+$models_count      = count_json_items(PORTFOLIO_DATA_DIR . '/3d_models.json');
+$travel_blog_count = count_json_items(TRAVEL_DATA_DIR . '/blog.json');
 ?>
 
 <style>

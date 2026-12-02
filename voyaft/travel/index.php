@@ -1,8 +1,9 @@
 <?php
 // travel/index.php
-$heroData = json_decode(file_get_contents('../admin/data/travel/hero.json') ?: '[]', true);
-$galleryData = json_decode(file_get_contents('../admin/data/travel/gallery.json') ?: '[]', true);
-$blogData = json_decode(file_get_contents('../admin/data/travel/blog.json') ?: '[]', true);
+require_once dirname(__DIR__, 2) . '/config/paths.php';
+$heroData = json_decode(@file_get_contents(TRAVEL_DATA_DIR . '/hero.json') ?: '[]', true);
+$galleryData = json_decode(@file_get_contents(TRAVEL_DATA_DIR . '/gallery.json') ?: '[]', true);
+$blogData = json_decode(@file_get_contents(TRAVEL_DATA_DIR . '/blog.json') ?: '[]', true);
 
 usort($blogData, fn($a, $b) => strtotime($b['date']) - strtotime($a['date']));
 $latestBlogs = array_slice($blogData, 0, 3); // デザイン的に3つが綺麗なので3つに変更

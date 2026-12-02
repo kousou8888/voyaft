@@ -3,7 +3,7 @@
 $page_title = 'Hero Settings';
 require_once __DIR__ . '/header.php';
 
-$hero_file = __DIR__ . '/data/portfolio/hero.json';
+$hero_file = PORTFOLIO_DATA_DIR . '/hero.json';
 $hero_data = file_exists($hero_file) ? json_decode(file_get_contents($hero_file), true) : ['type' => 'image', 'media' => ['assets/images/bright_horizon.jpg']];
 
 $type = $hero_data['type'] ?? 'image';

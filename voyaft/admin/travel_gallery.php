@@ -9,7 +9,7 @@ $page_title = 'Travel Gallery Manager';
 require_once 'header.php';
 
 // 設定
-$json_file = __DIR__ . '/data/travel/gallery.json';
+$json_file = TRAVEL_DATA_DIR . '/gallery.json';
 $upload_dir = dirname(__DIR__) . '/travel/assets/images/gallery/';
 $upload_url_base = '../travel/assets/images/gallery/';
 

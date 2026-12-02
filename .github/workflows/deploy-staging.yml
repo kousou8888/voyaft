@@ -28,9 +28,11 @@ jobs:
             --exclude='.gitignore' \
             --exclude='.DS_Store' \
             --exclude='PROJECT_RULES.md' \
-            --exclude='.htaccess' \
-            --exclude='.htaccess.staging' \
-            --exclude='.htpasswd' \
-            --exclude='admin/data/' \
-            --exclude='3d-space-viewer/node_modules/' \
+            --exclude='_no_upload/' \
+            --exclude='data/' \
+            --exclude='config/secrets.php' \
+            --exclude='3d-space-viewer/' \
+            --exclude='voyaft/.htaccess' \
+            --exclude='voyaft/.htaccess.staging' \
+            --exclude='voyaft/.htpasswd' \
             ./ "${{ secrets.SAKURA_USER }}@${{ secrets.SAKURA_HOST }}:${{ secrets.SAKURA_STAGING_PATH }}"

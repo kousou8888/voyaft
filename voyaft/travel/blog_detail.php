@@ -3,7 +3,8 @@
 mb_internal_encoding("UTF-8");
 
 // 1. データ読み込み
-$jsonFile = '../admin/data/travel/blog.json';
+require_once dirname(__DIR__, 2) . '/config/paths.php';
+$jsonFile = TRAVEL_DATA_DIR . '/blog.json';
 $articles = [];
 if (file_exists($jsonFile)) {
     $articles = json_decode(file_get_contents($jsonFile), true);

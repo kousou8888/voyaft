@@ -2,8 +2,9 @@
 // index.php
 
 // --- 1. データ読み込み処理 ---
-$works_json = __DIR__ . '/admin/data/portfolio/works.json';
-$blog_json  = __DIR__ . '/admin/data/portfolio/blog.json';
+require_once dirname(__DIR__) . '/config/paths.php';
+$works_json = PORTFOLIO_DATA_DIR . '/works.json';
+$blog_json  = PORTFOLIO_DATA_DIR . '/blog.json';
 
 // Worksデータの取得と振り分け（AI導入事例などを優先的に配置する想定）
 $works_chat = []; // AIチャット導入の実績
@@ -54,7 +55,7 @@ require_once 'includes/header.php';
 
 
     <?php
-    $hero_file = __DIR__ . '/admin/data/portfolio/hero.json';
+    $hero_file = PORTFOLIO_DATA_DIR . '/hero.json';
     $hero_data = file_exists($hero_file) ? json_decode(file_get_contents($hero_file), true) : ['type' => 'image', 'media' => ['assets/images/bright_horizon.jpg']];
     $hero_type = $hero_data['type'] ?? 'image';
     $hero_media = $hero_data['media'] ?? ['assets/images/bright_horizon.jpg'];

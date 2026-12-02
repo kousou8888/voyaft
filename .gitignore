@@ -8,11 +8,12 @@ node_modules/
 *.log
 npm-debug.log*
 
-# Environment & Secrets
+# Environment, Secrets & Runtime Data (Domain Outside)
 .env
 .env.*
-admin/data/users.json
-admin/data/tokens.json
+config/secrets.php
+data/
+_no_upload/
 
 # Editor / IDE
 .vscode/

@@ -9,7 +9,7 @@ $page_title = 'Travel Hero Manager';
 require_once 'header.php'; 
 
 // 設定
-$json_file = __DIR__ . '/data/travel/hero.json';
+$json_file = TRAVEL_DATA_DIR . '/hero.json';
 // 保存先: travel/assets/images/hero/
 $upload_dir = dirname(__DIR__) . '/travel/assets/images/hero/';
 $upload_url_base = '../travel/assets/images/hero/';

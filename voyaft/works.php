@@ -1,6 +1,7 @@
 <?php
 // JSONファイルを読み込む
-$jsonFile = 'admin/data/portfolio/works.json';
+require_once dirname(__DIR__) . '/config/paths.php';
+$jsonFile = PORTFOLIO_DATA_DIR . '/works.json';
 if (file_exists($jsonFile)) {
     $worksData = json_decode(file_get_contents($jsonFile), true);
     if (!$worksData) $worksData = [];

@@ -6,7 +6,8 @@ require_once 'auth.php';
 require_login();
 
 // 設定 (★ここだけ修正：portfolio用のパスに変更)
-$json_file = __DIR__ . '/data/portfolio/blog.json';
+require_once dirname(__DIR__, 2) . '/config/paths.php';
+$json_file = PORTFOLIO_DATA_DIR . '/blog.json';
 $web_img_base  = '../assets/images/article/'; 
 $local_img_dir = dirname(__DIR__) . '/assets/images/article/';
 

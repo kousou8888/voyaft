@@ -3,7 +3,7 @@ require_once 'auth.php';
 require_login();
 require_once 'header.php';
 
-$json_file = __DIR__ . '/data/portfolio/3d_models.json';
+$json_file = PORTFOLIO_DATA_DIR . '/3d_models.json';
 $models = file_exists($json_file) ? json_decode(file_get_contents($json_file), true) : [];
 
 $id = isset($_GET['id']) ? $_GET['id'] : null;
