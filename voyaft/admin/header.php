@@ -22,6 +22,7 @@ $page_labels = [
     'travel_hero.php'    => 'トップ背景設定（Travel）',
     'travel_gallery.php' => 'ギャラリー管理（Travel）',
     'travel_blog.php'    => '旅ブログ記事管理（Travel）',
+    'account.php'        => 'アカウント設定',
 ];
 
 $display_title = isset($page_title) ? $page_title : ($page_labels[$current_script] ?? 'VOYAFT Admin');
@@ -119,6 +120,16 @@ function is_nav_active($targets, $current) {
                     <li>
                         <a href="travel_hero.php" class="<?php echo is_nav_active('travel_hero.php', $current_script); ?>">
                             <i class="fas fa-film"></i> トップ背景
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="admin-nav-group">
+                <div class="admin-nav-label">Settings</div>
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="account.php" class="<?php echo is_nav_active('account.php', $current_script); ?>">
+                            <i class="fas fa-user-shield"></i> アカウント設定
                         </a>
                     </li>
                 </ul>
