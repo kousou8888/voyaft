@@ -1,0 +1,35 @@
+name: Deploy to Sakura Staging
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SAKURA_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.SAKURA_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Rsync to Sakura Staging
+        run: |
+          rsync -avz --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.gitignore' \
+            --exclude='.DS_Store' \
+            --exclude='PROJECT_RULES.md' \
+            --exclude='.htaccess' \
+            --exclude='.htaccess.staging' \
+            --exclude='.htpasswd' \
+            --exclude='admin/data/' \
+            --exclude='3d-space-viewer/node_modules/' \
+            ./ "${{ secrets.SAKURA_USER }}@${{ secrets.SAKURA_HOST }}:${{ secrets.SAKURA_STAGING_PATH }}"

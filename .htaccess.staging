@@ -1,0 +1,30 @@
+# ==========================================
+# VOYAFT ステージング環境用 .htaccess
+# ==========================================
+# 使い方:
+# 1. さくらのステージングディレクトリにアップロードし、ファイル名を「.htaccess」に変更してください。
+# 2. ベーシック認証を有効にする場合は、下記 AuthUserFile の <アカウント名> 等を実際のパスに書き換えてください。
+#    （※ .htaccess は自動デプロイの除外対象なので、一度サーバーに置けば上書きされません）
+
+# 検索エンジンにインデックスされないようにする（必須）
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# ベーシック認証（必要に応じてコメントを外して利用してください）
+# AuthType Basic
+# AuthName "VOYAFT Staging"
+# AuthUserFile /home/<アカウント名>/www/staging/.htpasswd
+# Require valid-user
+
+# ※ ステージング環境では本番ドメイン（travel.hirotaka.net）への自動リダイレクトは無効化しています
+
+# ファイルアップロード上限等のPHP設定
+# （さくらのPHP環境がCGI版で500エラーになる場合は、以下のphp_value行をコメントアウトし php.ini で設定してください）
+php_value upload_max_filesize 50M
+php_value post_max_size 50M
+php_value memory_limit 128M
+php_value max_execution_time 300
+php_value max_input_time 300
+
+AddType application/x-httpd-php .php .html
