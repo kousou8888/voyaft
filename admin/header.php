@@ -1,165 +1,156 @@
 <?php
 // admin/header.php
 
-// セッションが開始されていなければ開始
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
 require_once __DIR__ . '/auth.php';
-require_login(); // ログインチェック
+require_login();
 
-// ページタイトルの設定（各ページで $page_title を設定していればそれを使う）
-$title = isset($page_title) ? $page_title : 'Admin Panel';
+$current_script = basename($_SERVER['PHP_SELF']);
+
+$page_labels = [
+    'index.php'          => 'ダッシュボード',
+    'hero_settings.php'  => 'トップ背景設定（Portfolio）',
+    'works_list.php'     => '実績一覧（Portfolio）',
+    'works_form.php'     => '実績の編集・追加',
+    '3d_models.php'      => '3D物件管理',
+    '3d_models_form.php' => '3D物件の編集・追加',
+    'blog_form.php'      => 'ブログ記事管理（Portfolio）',
+    'upload.php'         => '画像ライブラリ',
+    'travel_hero.php'    => 'トップ背景設定（Travel）',
+    'travel_gallery.php' => 'ギャラリー管理（Travel）',
+    'travel_blog.php'    => '旅ブログ記事管理（Travel）',
+];
+
+$display_title = isset($page_title) ? $page_title : ($page_labels[$current_script] ?? 'VOYAFT Admin');
+$title = $display_title . ' | VOYAFT Admin';
+
+function is_nav_active($targets, $current) {
+    return in_array($current, (array)$targets, true) ? 'active' : '';
+}
 ?>
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo htmlspecialchars($title); ?></title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.18/summernote-bs4.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    
-    <style>
-        /* サイドバーなどの共通スタイル */
-        body { overflow-x: hidden; }
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100vh;
-            width: 250px;
-            background: #2c3e50; /* 少しシックな色に */
-            color: #fff;
-            z-index: 1000;
-            overflow-y: auto;
-            transition: 0.3s;
-        }
-        .sidebar-brand {
-            display: block;
-            padding: 20px;
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #fff;
-            text-decoration: none;
-            background: rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        .sidebar-brand:hover { color: #00ffff; text-decoration: none; }
-        
-        .sidebar-nav { padding: 0; margin: 0; list-style: none; }
-        
-        /* リンクのスタイル */
-        .sidebar-nav a {
-            display: block;
-            padding: 15px 20px;
-            color: #bdc3c7;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            transition: 0.2s;
-        }
-        .sidebar-nav a:hover, .sidebar-nav a.active {
-            background: rgba(255,255,255,0.1);
-            color: #fff;
-            padding-left: 25px; /* ホバーで少し動く演出 */
-        }
-        .sidebar-nav i { margin-right: 10px; width: 20px; text-align: center; }
-
-        /* ドロップダウン（サブメニュー） */
-        .dropdown-btn {
-            cursor: pointer;
-            display: flex !important;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .dropdown-container {
-            background: #263544; /* 親より少し暗く */
-            display: none; /* 初期状態は非表示（JS/CSSで制御） */
-        }
-        /* Bootstrapのcollapseクラスを使うのでCSSでのdisplay制御は不要な場合もありますが念のため */
-        .dropdown-container.show { display: block; }
-        
-        .dropdown-container a {
-            padding-left: 50px; /* インデント */
-            font-size: 0.95rem;
-        }
-
-        /* メインコンテンツエリア */
-        .main-content {
-            margin-left: 122px;
-            padding: 30px;
-            background: #f8f9fc;
-            min-height: 100vh;
-            transition: 0.3s;
-        }
-
-        /* スマホ対応（今回は簡易的） */
-        @media (max-width: 768px) {
-            .sidebar { margin-left: -250px; }
-            .sidebar.active { margin-left: 0; }
-            .main-content { margin-left: 0; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css?ver=<?= filemtime(__DIR__ . '/style.css') ?>">
 </head>
-<body>
+<body class="admin-body">
 
-    <div class="sidebar">
-        <a href="index.php" class="sidebar-brand">LYNEAR Admin</a>
-        
-        <ul class="sidebar-nav">
-            <li>
-                <a href="index.php" class="<?php echo ($page_title === 'Dashboard') ? 'active' : ''; ?>">
-                    <i class="fas fa-tachometer-alt"></i> Dashboard
-                </a>
-            </li>
+    <div class="admin-overlay" id="adminOverlay"></div>
 
-            <li>
-                <a href="#portfolioSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-btn">
-                    <span><i class="fas fa-layer-group"></i> Portfolio</span>
-                    <i class="fas fa-chevron-down" style="font-size:0.8rem;"></i>
-                </a>
-                <ul class="collapse dropdown-container list-unstyled" id="portfolioSubmenu">
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="admin-sidebar-header">
+            <a href="index.php" class="admin-brand">
+                <span class="admin-brand-badge"><i class="fas fa-compass"></i></span>
+                <span>VOYAFT Admin</span>
+            </a>
+            <button type="button" class="admin-sidebar-close" id="sidebarCloseBtn" aria-label="メニューを閉じる">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="admin-sidebar-nav">
+            <div class="admin-nav-group">
+                <div class="admin-nav-label">Overview</div>
+                <ul class="admin-nav-list">
                     <li>
-                        <a href="hero_settings.php">Hero Settings (トップ画像)</a>
-                    </li>
-                    <li>
-                        <a href="works_list.php">Works List (実績)</a>
-                    </li>
-                    <li>
-                        <a href="3d_models.php">3D Property (3D物件管理)</a>
-                    </li>
-                    <li>
-                        <a href="upload.php">Media Library (画像)</a>
+                        <a href="index.php" class="<?php echo is_nav_active('index.php', $current_script); ?>">
+                            <i class="fas fa-home"></i> ダッシュボード
+                        </a>
                     </li>
                 </ul>
-            </li>
+            </div>
 
-            <li>
-                <a href="blog_form.php" class="<?php echo ($page_title === 'Blog Editor') ? 'active' : ''; ?>">
-                    <i class="fas fa-pen-nib"></i> Blog (記事)
-                </a>
-            </li>
-
-            <li>
-                <a href="#travelSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-btn">
-                    <span><i class="fas fa-plane-departure"></i> Travel Site</span>
-                    <i class="fas fa-chevron-down" style="font-size:0.8rem;"></i>
-                </a>
-                <ul class="collapse dropdown-container list-unstyled" id="travelSubmenu">
-                    <li><a href="travel_hero.php">Hero (Top動画/画像)</a></li>
-                    <li><a href="travel_gallery.php">Gallery (写真グリッド)</a></li>
-                    <li><a href="travel_blog.php">Blog (旅ブログ)</a></li>
+            <div class="admin-nav-group">
+                <div class="admin-nav-label">Portfolio</div>
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="works_list.php" class="<?php echo is_nav_active(['works_list.php', 'works_form.php'], $current_script); ?>">
+                            <i class="fas fa-briefcase"></i> 実績管理
+                        </a>
+                    </li>
+                    <li>
+                        <a href="blog_form.php" class="<?php echo is_nav_active('blog_form.php', $current_script); ?>">
+                            <i class="fas fa-pen-nib"></i> ブログ記事
+                        </a>
+                    </li>
+                    <li>
+                        <a href="3d_models.php" class="<?php echo is_nav_active(['3d_models.php', '3d_models_form.php'], $current_script); ?>">
+                            <i class="fas fa-cube"></i> 3D物件管理
+                        </a>
+                    </li>
+                    <li>
+                        <a href="hero_settings.php" class="<?php echo is_nav_active('hero_settings.php', $current_script); ?>">
+                            <i class="fas fa-photo-video"></i> トップ背景設定
+                        </a>
+                    </li>
+                    <li>
+                        <a href="upload.php" class="<?php echo is_nav_active('upload.php', $current_script); ?>">
+                            <i class="fas fa-images"></i> 画像ライブラリ
+                        </a>
+                    </li>
                 </ul>
-            </li>
+            </div>
 
-            <li>
-                <a href="logout.php">
-                    <i class="fas fa-sign-out-alt"></i> Logout
+            <div class="admin-nav-group">
+                <div class="admin-nav-label">Travel Site</div>
+                <ul class="admin-nav-list">
+                    <li>
+                        <a href="travel_blog.php" class="<?php echo is_nav_active('travel_blog.php', $current_script); ?>">
+                            <i class="fas fa-book-open"></i> 旅ブログ記事
+                        </a>
+                    </li>
+                    <li>
+                        <a href="travel_gallery.php" class="<?php echo is_nav_active('travel_gallery.php', $current_script); ?>">
+                            <i class="fas fa-th-large"></i> ギャラリー
+                        </a>
+                    </li>
+                    <li>
+                        <a href="travel_hero.php" class="<?php echo is_nav_active('travel_hero.php', $current_script); ?>">
+                            <i class="fas fa-film"></i> トップ背景
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <a href="../index.php" target="_blank" rel="noopener">
+                <i class="fas fa-external-link-alt"></i> ポートフォリオを見る
+            </a>
+            <a href="../travel/index.php" target="_blank" rel="noopener">
+                <i class="fas fa-plane"></i> 旅サイトを見る
+            </a>
+            <a href="logout.php" class="logout-link">
+                <i class="fas fa-sign-out-alt"></i> ログアウト
+            </a>
+        </div>
+    </aside>
+
+    <div class="admin-wrapper">
+        <header class="admin-topbar">
+            <div class="admin-topbar-left">
+                <button type="button" class="admin-menu-btn" id="sidebarToggleBtn" aria-label="メニューを開く">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="admin-topbar-title"><?php echo htmlspecialchars($display_title); ?></h1>
+            </div>
+            <div class="admin-topbar-actions">
+                <a href="../index.php" target="_blank" rel="noopener" class="admin-site-link">
+                    <i class="fas fa-external-link-alt"></i> サイト確認
                 </a>
-            </li>
-        </ul>
-    </div>
+            </div>
+        </header>
 
-    <div class="main-content">
+        <main class="admin-main">

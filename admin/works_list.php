@@ -1,7 +1,6 @@
 <?php
-require 'auth.php';
+require_once __DIR__ . '/auth.php';
 require_login();
-require_once 'header.php';
 
 $jsonFile = __DIR__ . '/data/portfolio/works.json';
 
@@ -9,59 +8,102 @@ $jsonFile = __DIR__ . '/data/portfolio/works.json';
 $works = file_exists($jsonFile) ? json_decode(file_get_contents($jsonFile), true) : [];
 if (!$works) $works = [];
 
-// 削除処理
+// 削除処理（header.php 出力前に実行してリダイレクトを安全に行う）
 if (isset($_GET['delete_id'])) {
     $deleteId = $_GET['delete_id'];
-    // IDが一致しないものだけ残す（フィルタリング）
     $works = array_filter($works, function($work) use ($deleteId) {
         return $work['id'] != $deleteId;
     });
-    // 配列のキーを振り直して保存
     save_json($jsonFile, array_values($works));
     header('Location: works_list.php');
     exit;
 }
+
+$page_title = '実績一覧（Portfolio）';
+require_once __DIR__ . '/header.php';
 ?>
 <style>
-    table { width: 100%; border-collapse: collapse; background: #fff; }
-    th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
-    th { background: #eee; }
-    .thumb { width: 60px; height: 40px; object-fit: cover; background: #ccc; }
-    .action-link { margin-right: 10px; color: #007bff; }
-    .delete-link { color: red; }
+    .works-thumb {
+        width: 72px;
+        height: 48px;
+        object-fit: cover;
+        background: #e2e8f0;
+        border-radius: 6px;
+        display: block;
+    }
+    .table-wrap {
+        overflow-x: auto;
+    }
+    .status-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    .status-badge.visible {
+        background: rgba(16, 185, 129, 0.14);
+        color: #059669;
+    }
+    .status-badge.hidden {
+        background: rgba(100, 116, 139, 0.15);
+        color: #475569;
+    }
+    .action-btns {
+        display: flex;
+        gap: 8px;
+        flex-wrap: nowrap;
+    }
 </style>
 
-<div class="main-content">
-    <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
-        <h2>実績一覧</h2>
-        <a href="works_form.php" class="btn" style="background:#007bff; color:#fff; padding:10px 20px; text-decoration:none; border-radius:4px;">＋ 新規追加</a>
-    </div>
+<div class="page-header">
+    <h2 class="page-title">実績一覧（<?php echo count($works); ?>件）</h2>
+    <a href="works_form.php" class="btn btn-primary"><i class="fas fa-plus mr-1"></i> 新規追加</a>
+</div>
 
+<div class="table-wrap">
     <table>
         <thead>
             <tr>
-                <th>Image</th>
-                <th>Title</th>
-                <th>Category</th>
-                <th>Action</th>
+                <th style="width:96px;">画像</th>
+                <th>タイトル</th>
+                <th>カテゴリ</th>
+                <th style="width:110px;">TOP表示</th>
+                <th style="width:160px;">操作</th>
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($works as $work): ?>
-            <tr>
-                <td>
-                    <img src="../<?php echo htmlspecialchars($work['image'] ?? ''); ?>" class="thumb" alt="">
-                </td>
-                <td><?php echo htmlspecialchars($work['title']); ?></td>
-                <td><?php echo htmlspecialchars($work['category']); ?></td>
-                <td>
-                    <a href="works_form.php?id=<?php echo $work['id']; ?>" class="action-link">編集</a>
-                    <a href="?delete_id=<?php echo $work['id']; ?>" class="delete-link" onclick="return confirm('本当に削除しますか？');">削除</a>
-                </td>
-            </tr>
-            <?php endforeach; ?>
+            <?php if (empty($works)): ?>
+                <tr>
+                    <td colspan="5" style="text-align:center; padding:36px; color:#64748b;">
+                        まだ実績が登録されていません。「新規追加」から登録してください。
+                    </td>
+                </tr>
+            <?php else: ?>
+                <?php foreach ($works as $work): ?>
+                <?php $showOnTop = !isset($work['show_on_top']) || $work['show_on_top'] !== false; ?>
+                <tr>
+                    <td>
+                        <img src="../<?php echo htmlspecialchars($work['image'] ?? ''); ?>" class="works-thumb" alt="">
+                    </td>
+                    <td style="font-weight:600;"><?php echo htmlspecialchars($work['title'] ?? ''); ?></td>
+                    <td><?php echo htmlspecialchars($work['category'] ?? ''); ?></td>
+                    <td>
+                        <span class="status-badge <?php echo $showOnTop ? 'visible' : 'hidden'; ?>">
+                            <?php echo $showOnTop ? '表示' : '非表示'; ?>
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-btns">
+                            <a href="works_form.php?id=<?php echo urlencode($work['id']); ?>" class="btn btn-sm btn-outline-primary">編集</a>
+                            <a href="?delete_id=<?php echo urlencode($work['id']); ?>" class="btn btn-sm btn-outline-danger" onclick="return confirm('「<?php echo htmlspecialchars($work['title'] ?? '', ENT_QUOTES); ?>」を本当に削除しますか？');">削除</a>
+                        </div>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </tbody>
     </table>
 </div>
 
-<?php require_once 'footer.php'; ?>
+<?php require_once __DIR__ . '/footer.php'; ?>

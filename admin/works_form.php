@@ -155,31 +155,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: works_list.php');
     exit;
 }
+$page_title = $id ? '実績の編集' : '実績の新規追加';
+require_once __DIR__ . '/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>Work Editor</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <div class="sidebar">
-        <a href="index.php" class="sidebar-brand">Admin Panel</a>
-        <nav class="sidebar-nav">
-            <a href="index.php">Dashboard</a>
-            <a href="works_list.php" style="background:rgba(255,255,255,0.1);">Works (実績)</a>
-            <a href="upload.php">Media (画像)</a>
-            <a href="logout.php">Logout</a>
-        </nav>
-    </div>
-
-    <div class="main-content">
         <div class="page-header">
-            <h1 class="page-title">実績の編集 / 追加</h1>
-            <a href="works_list.php" class="btn btn-secondary">一覧に戻る</a>
+            <h1 class="page-title"><?php echo $id ? '実績の編集' : '実績の新規追加'; ?></h1>
+            <a href="works_list.php" class="btn btn-secondary"><i class="fas fa-arrow-left mr-1"></i> 一覧に戻る</a>
         </div>
 
         <div class="card">
@@ -309,7 +291,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             </form>
         </div>
-    </div>
 
     <script>
         function addGalleryRow() {
@@ -331,5 +312,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             container.insertAdjacentHTML('beforeend', html);
         }
     </script>
-</body>
-</html>
+<?php require_once __DIR__ . '/footer.php'; ?>
