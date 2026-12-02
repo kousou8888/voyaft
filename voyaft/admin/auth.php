@@ -43,13 +43,28 @@ function require_login() {
     }
 }
 
-// ログイン処理
+// ログイン処理（ログインID または 登録メールアドレスの両方に対応）
 function login($id, $password) {
-    $users = json_decode(file_get_contents(USER_FILE), true);
-    if (isset($users[$id]) && password_verify($password, $users[$id]['password'])) {
-        $_SESSION['user_id'] = $id;
+    $users = file_exists(USER_FILE) ? (json_decode(file_get_contents(USER_FILE), true) ?: []) : [];
+    $identifier = trim((string)$id);
+
+    // 1. ログインIDで照合
+    if (isset($users[$identifier]) && password_verify($password, $users[$identifier]['password'])) {
+        $_SESSION['user_id'] = $identifier;
         return true;
     }
+
+    // 2. 登録メールアドレスで照合
+    $normalized = strtolower($identifier);
+    foreach ($users as $userId => $data) {
+        if (isset($data['email']) && strtolower(trim($data['email'])) === $normalized) {
+            if (password_verify($password, $data['password'])) {
+                $_SESSION['user_id'] = $userId;
+                return true;
+            }
+        }
+    }
+
     return false;
 }
 

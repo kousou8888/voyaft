@@ -173,8 +173,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="post">
             <div class="field">
-                <label for="loginId">ログインID</label>
-                <input type="text" id="loginId" name="id" placeholder="admin" autocomplete="username" required autofocus>
+                <label for="loginId">ログインID または メールアドレス</label>
+                <input type="text" id="loginId" name="id" placeholder="admin または 登録メールアドレス" autocomplete="username" required autofocus>
             </div>
             <div class="field">
                 <label for="loginPassword">パスワード</label>
