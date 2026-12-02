@@ -11,7 +11,7 @@ $token_from_get = $_GET['token'] ?? '';
 $show_password_form = false;
 
 // 送信元メールアドレスの取得（config/secrets.php があれば優先）
-$from_email = 'hirotaka@hirotaka.net';
+$from_email = 'info@voyaft.com';
 $secrets_file = CONFIG_DIR . '/secrets.php';
 if (file_exists($secrets_file)) {
     $secrets = include $secrets_file;
@@ -44,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email'])) {
             $headers .= "Content-Transfer-Encoding: 8bit\r\n";
             $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
             $headers .= "From: " . mb_encode_mimeheader('VOYAFT Admin', 'UTF-8', 'B') . " <{$from_email}>\r\n";
+            $headers .= "Reply-To: {$from_email}\r\n";
 
             @mb_send_mail($input_email, $subject, $body, $headers, '-f ' . $from_email);
         }

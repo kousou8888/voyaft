@@ -5,5 +5,5 @@
 
 return [
     'openai_api_key' => 'YOUR_API_KEY_HERE',
-    'mail_from'      => 'info@example.com',
+    'mail_from'      => 'info@voyaft.com',
 ];

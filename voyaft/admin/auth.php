@@ -55,11 +55,12 @@ function login($id, $password) {
 
 // パスワードリセット用トークン生成
 function generate_reset_token($email) {
-    $users = json_decode(file_get_contents(USER_FILE), true);
+    $users = file_exists(USER_FILE) ? (json_decode(file_get_contents(USER_FILE), true) ?: []) : [];
     $targetId = null;
+    $normalizedEmail = strtolower(trim($email));
     
     foreach ($users as $id => $data) {
-        if ($data['email'] === $email) {
+        if (isset($data['email']) && strtolower(trim($data['email'])) === $normalizedEmail) {
             $targetId = $id;
             break;
         }
@@ -67,9 +68,9 @@ function generate_reset_token($email) {
 
     if ($targetId) {
         $token = bin2hex(random_bytes(16));
-        $tokens = file_exists(TOKEN_FILE) ? json_decode(file_get_contents(TOKEN_FILE), true) : [];
+        $tokens = file_exists(TOKEN_FILE) ? (json_decode(file_get_contents(TOKEN_FILE), true) ?: []) : [];
         $tokens[$token] = ['id' => $targetId, 'expires' => time() + 3600]; // 1時間有効
-        file_put_contents(TOKEN_FILE, json_encode($tokens));
+        save_json(TOKEN_FILE, $tokens);
         return $token;
     }
     return false;
