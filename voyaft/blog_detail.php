@@ -7,7 +7,7 @@ include 'includes/header.php';
 // ==========================================
 // 1. データ読み込み・ロジック処理 (変更なし)
 // ==========================================
-require_once dirname(__DIR__) . '/config/paths.php';
+require_once __DIR__ . '/includes/bootstrap.php';
 $jsonFile = PORTFOLIO_DATA_DIR . '/blog.json';
 $articles = [];
 if (file_exists($jsonFile)) {

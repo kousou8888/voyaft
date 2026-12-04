@@ -11,42 +11,31 @@ Webサーバーの公開領域（DocumentRoot = `voyaft/`）と、セキュリ�
 **APIキー・JSONデータ・ログイン認証情報は、`main` / `staging` を問わず絶対に公開ドメイン直下（`voyaft/` 内）に置かないこと。**
 
 ```text
-[プロジェクトルート]  ← サーバー上のプロジェクト配置先（例: /home/<アカウント>/www/voyaft/）
-├── config/                  【非公開・ドメイン外】設定・APIキー・共通パス定義
-│   ├── paths.php            共通パス定数定義（PROJECT_ROOT, CONFIG_DIR, DATA_DIR, PUBLIC_DIR 等）
+[さくらのレンタルサーバー構成: /home/<アカウント>/]
+├── config/                  【非公開・www外】設定・APIキー・共通パス定義
+│   ├── paths.php            共通パス定数定義（PROJECT_ROOT, CONFIG_DIR, DATA_DIR 等）
 │   ├── secrets.php          【Git除外】APIキー・メール設定等の機密情報
 │   └── secrets.sample.php   機密設定の見本ファイル
 │
-├── data/                    【非公開・ドメイン外】運用JSON・認証データ（Git除外・自動デプロイ除外）
+├── data/                    【非公開・www外】本番・ステージング共通の運用JSON・認証データ（Git除外・自動デプロイ除外）
 │   ├── auth/
 │   │   ├── users.json       管理者認証情報（パスワードハッシュ）
 │   │   └── tokens.json      パスワードリセット用トークン
 │   ├── portfolio/           ポートフォリオ用データ（works.json, blog.json, 3d_models.json, hero.json）
 │   └── travel/              トラベル用データ（blog.json, gallery.json, hero.json）
 │
-├── 3d-space-viewer/         【非公開・ドメイン外】React + Vite 開発ソース（ビルド成果物のみ公開側へ配置）
-├── _no_upload/              【非公開・Git除外】開発用メモ・バックアップ・ローカル作業ファイル
-├── PROJECT_RULES.md         【非公開・管理】本ドキュメント
-├── .gitignore               【非公開・管理】Git除外定義
-├── .github/                 【非公開・管理】GitHub Actions（staging自動デプロイ）
-│
-└── voyaft/                  【公開領域 / DocumentRoot】★ドメインの公開フォルダをここに指定
-    ├── .htaccess            【サーバー固有】リダイレクト・PHP設定（自動デプロイ保護）
-    ├── .htaccess.staging    ステージング環境用 .htaccess テンプレート
-    ├── index.php            トップページ
-    ├── about.php            Aboutページ
-    ├── works.php / work_detail.php      制作実績一覧・詳細
-    ├── blog.php / blog_detail.php       ブログ一覧・詳細
-    ├── contact.php / contact_thanks.php お問い合わせ・完了画面
-    ├── send_mail.php        メール送信処理
-    ├── property_detail.php  3D物件詳細ページ
-    ├── api_3d_property.php  3D物件データAPI
-    ├── demo-chat.php        チャットデモ
-    ├── includes/            共通パーツ（header.php, footer.php）
-    ├── assets/              サイト共通アセット（css/, js/, images/, models/）
-    ├── admin/               管理画面（データはすべてドメイン外の data/ を定数経由で参照）
-    └── travel/              トラベルサイト（サブドメイン travel.hirotaka.net の公開フォルダを voyaft/travel に指定）
+└── www/                     【Web公開領域】
+    ├── staging/             ステージング公開ルート（GitHub Actions がローカル voyaft/ の中身を自動デプロイ）
+    └── voyaft/              本番公開ルート（ローカル voyaft/ の中身を配置）
+        ├── .htaccess            【サーバー固有】リダイレクト・PHP設定（自動デプロイ保護）
+        ├── index.php / about.php / works.php / blog.php / contact.php ...
+        ├── includes/            共通パーツ（bootstrap.php, header.php, footer.php）
+        ├── assets/              サイト共通アセット（css/, js/, images/, models/）
+        ├── admin/               管理画面（データはすべて www 外の /home/<アカウント>/data/ を参照）
+        └── travel/              トラベルサイト（サブドメイン travel.voyaft.com 等の公開先）
 ```
+
+※ ローカル開発環境では `[プロジェクトルート]/voyaft/` が公開領域、`[プロジェクトルート]/config/`・`data/` が非公開領域となり、`voyaft/includes/bootstrap.php` がローカル（1階層上）とさくらサーバー（2階層上）を自動判定して読み込みます。
 
 ---
 

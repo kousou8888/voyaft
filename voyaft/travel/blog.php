@@ -4,7 +4,7 @@ mb_internal_encoding("UTF-8");
 $page_title = 'Journal';
 
 // 1. データ読み込み
-require_once dirname(__DIR__, 2) . '/config/paths.php';
+require_once dirname(__DIR__) . '/includes/bootstrap.php';
 $jsonFile = TRAVEL_DATA_DIR . '/blog.json';
 $blogList = [];
 $allCategories = [];

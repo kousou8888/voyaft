@@ -20,20 +20,20 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "${{ secrets.SAKURA_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Rsync to Sakura Staging
+      - name: Sync config outside www (/home/<user>/config/)
+        run: |
+          ssh "${{ secrets.SAKURA_USER }}@${{ secrets.SAKURA_HOST }}" "mkdir -p ~/config ~/data"
+          rsync -avz \
+            --exclude='.DS_Store' \
+            --exclude='secrets.php' \
+            --exclude='local_paths.php' \
+            ./config/ "${{ secrets.SAKURA_USER }}@${{ secrets.SAKURA_HOST }}:/home/${{ secrets.SAKURA_USER }}/config/"
+
+      - name: Sync public files (voyaft/) to Sakura Staging (www/staging/)
         run: |
           rsync -avz --delete \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='.gitignore' \
             --exclude='.DS_Store' \
-            --exclude='PROJECT_RULES.md' \
-            --exclude='_no_upload/' \
-            --exclude='data/' \
-            --exclude='config/secrets.php' \
-            --exclude='config/local_paths.php' \
-            --exclude='3d-space-viewer/' \
-            --exclude='voyaft/.htaccess' \
-            --exclude='voyaft/.htaccess.staging' \
-            --exclude='voyaft/.htpasswd' \
-            ./ "${{ secrets.SAKURA_USER }}@${{ secrets.SAKURA_HOST }}:${{ secrets.SAKURA_STAGING_PATH }}"
+            --exclude='.htaccess' \
+            --exclude='.htaccess.staging' \
+            --exclude='.htpasswd' \
+            ./voyaft/ "${{ secrets.SAKURA_USER }}@${{ secrets.SAKURA_HOST }}:${{ secrets.SAKURA_STAGING_PATH }}"

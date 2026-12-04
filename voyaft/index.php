@@ -1,7 +1,7 @@
 <?php
 // voyaft/index.php - VOYAFT Portfolio Top (Web Engineering & Direction)
 
-require_once dirname(__DIR__) . '/config/paths.php';
+require_once __DIR__ . '/includes/bootstrap.php';
 
 // --- 1. データ読み込み処理（ドメイン外の data/portfolio/ を参照） ---
 $works_json  = PORTFOLIO_DATA_DIR . '/works.json';

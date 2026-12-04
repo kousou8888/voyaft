@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // 共通パス定数の読み込み（ドメイン外の config/・data/ を参照）
-require_once dirname(__DIR__, 2) . '/config/paths.php';
+require_once dirname(__DIR__) . '/includes/bootstrap.php';
 
 // 定数：画像保存ディレクトリ
 if (!defined('UPLOAD_DIR')) {

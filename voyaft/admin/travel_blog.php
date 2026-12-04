@@ -6,7 +6,7 @@ require_once 'auth.php';
 require_login();
 
 // 設定
-require_once dirname(__DIR__, 2) . '/config/paths.php';
+require_once dirname(__DIR__) . '/includes/bootstrap.php';
 $json_file = TRAVEL_DATA_DIR . '/blog.json';
 $web_img_base  = '../travel/assets/images/article/'; 
 $local_img_dir = dirname(__DIR__) . '/travel/assets/images/article/';

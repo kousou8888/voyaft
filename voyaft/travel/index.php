@@ -1,6 +1,6 @@
 <?php
 // travel/index.php
-require_once dirname(__DIR__, 2) . '/config/paths.php';
+require_once dirname(__DIR__) . '/includes/bootstrap.php';
 $heroData = json_decode(@file_get_contents(TRAVEL_DATA_DIR . '/hero.json') ?: '[]', true);
 $galleryData = json_decode(@file_get_contents(TRAVEL_DATA_DIR . '/gallery.json') ?: '[]', true);
 $blogData = json_decode(@file_get_contents(TRAVEL_DATA_DIR . '/blog.json') ?: '[]', true);

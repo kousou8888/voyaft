@@ -5,7 +5,7 @@ include 'includes/header.php';
 
 // 1. JSONデータを読み込む
 // パスは環境に合わせて調整してください
-require_once dirname(__DIR__) . '/config/paths.php';
+require_once __DIR__ . '/includes/bootstrap.php';
 $jsonFile = PORTFOLIO_DATA_DIR . '/works.json';
 $worksData = [];
 if (file_exists($jsonFile)) {

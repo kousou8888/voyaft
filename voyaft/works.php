@@ -1,6 +1,6 @@
 <?php
 // JSONファイルを読み込む
-require_once dirname(__DIR__) . '/config/paths.php';
+require_once __DIR__ . '/includes/bootstrap.php';
 $jsonFile = PORTFOLIO_DATA_DIR . '/works.json';
 if (file_exists($jsonFile)) {
     $worksData = json_decode(file_get_contents($jsonFile), true);

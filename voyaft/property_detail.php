@@ -2,7 +2,7 @@
 $page_title = "物件詳細 | Virtual Tours";
 require_once 'includes/header.php';
 
-require_once dirname(__DIR__) . '/config/paths.php';
+require_once __DIR__ . '/includes/bootstrap.php';
 $json_file = PORTFOLIO_DATA_DIR . '/3d_models.json';
 $models = file_exists($json_file) ? json_decode(file_get_contents($json_file), true) : [];
 $id = $_GET['id'] ?? null;

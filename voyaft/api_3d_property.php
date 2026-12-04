@@ -2,7 +2,7 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *'); // Reactからのアクセスを許可
 
-require_once dirname(__DIR__) . '/config/paths.php';
+require_once __DIR__ . '/includes/bootstrap.php';
 $json_file = PORTFOLIO_DATA_DIR . '/3d_models.json';
 if (!file_exists($json_file)) {
     echo json_encode(['error' => 'Data not found']);
