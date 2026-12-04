@@ -947,6 +947,13 @@ img {
 
 /* ===== Subpage Unified Tone & Manner ===== */
 body.voyaft-subpage {
+    /* 旧 style.css のダーク変数を新トンマナのライトテーマ配色へ統一上書き */
+    --primary-color: #0f172a;
+    --accent-color: #4f46e5;
+    --text-color: #1e293b;
+    --bg-color: #f8fafc;
+    --white: #ffffff;
+    --gray-light: #f1f5f9;
     background-color: var(--vh-bg-light) !important;
     color: var(--vh-text) !important;
     font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -969,6 +976,7 @@ body.voyaft-subpage .page-header h2,
 body.voyaft-subpage .contact-hero h2,
 body.voyaft-subpage .about-hero h2,
 body.voyaft-subpage .about-hero .catchphrase,
+body.voyaft-subpage .about-hero .catchphrase span,
 body.voyaft-subpage .blog-header h2 {
     color: #ffffff !important;
     font-weight: 800 !important;
@@ -977,8 +985,56 @@ body.voyaft-subpage .blog-header h2 {
 
 body.voyaft-subpage .page-header p,
 body.voyaft-subpage .contact-hero p,
-body.voyaft-subpage .about-hero p {
+body.voyaft-subpage .about-hero p,
+body.voyaft-subpage .about-hero .sub-catch {
     color: #cbd5e1 !important;
+}
+
+/* About・Thanks・フォーム等の旧ダーク直書き色をライトトンマナへ統一 */
+body.voyaft-subpage .concept-body-section {
+    background-color: var(--vh-bg-light) !important;
+    color: var(--vh-text) !important;
+}
+
+body.voyaft-subpage .about-profile-bg {
+    background-color: #ffffff !important;
+    color: var(--vh-text) !important;
+    border-top: 1px solid var(--vh-border);
+}
+
+body.voyaft-subpage .profile-name,
+body.voyaft-subpage .bio-text p,
+body.voyaft-subpage .highlight-text {
+    color: var(--vh-text) !important;
+}
+
+body.voyaft-subpage .skill-item {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    border: 1px solid var(--vh-border);
+    border-radius: 999px !important;
+    padding: 6px 16px !important;
+    font-weight: 600;
+}
+
+body.voyaft-subpage .thanks-container {
+    background: var(--vh-bg-light) !important;
+    color: var(--vh-text) !important;
+}
+
+body.voyaft-subpage .thanks-title {
+    color: var(--vh-primary) !important;
+    text-shadow: none !important;
+}
+
+body.voyaft-subpage .form-control,
+body.voyaft-subpage input[type="text"],
+body.voyaft-subpage input[type="email"],
+body.voyaft-subpage textarea,
+body.voyaft-subpage select {
+    background-color: #ffffff !important;
+    color: var(--vh-text) !important;
+    border: 1px solid #cbd5e1 !important;
 }
 
 body.voyaft-subpage .btn-primary,
