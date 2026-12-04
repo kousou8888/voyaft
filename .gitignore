@@ -12,6 +12,7 @@ npm-debug.log*
 .env
 .env.*
 config/secrets.php
+config/local_paths.php
 data/
 _no_upload/
 

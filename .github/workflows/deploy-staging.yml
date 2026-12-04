@@ -31,6 +31,7 @@ jobs:
             --exclude='_no_upload/' \
             --exclude='data/' \
             --exclude='config/secrets.php' \
+            --exclude='config/local_paths.php' \
             --exclude='3d-space-viewer/' \
             --exclude='voyaft/.htaccess' \
             --exclude='voyaft/.htaccess.staging' \
