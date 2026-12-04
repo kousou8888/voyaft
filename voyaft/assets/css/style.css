@@ -17,14 +17,13 @@ body {
     font-family: 'Noto Sans JP', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
-    cursor: none; /* デフォルトカーソル削除 */
     overflow-x: hidden;
 }
 
 a {
     text-decoration: none;
     color: inherit;
-    cursor: none;
+    cursor: pointer;
     transition: 0.3s;
 }
 
@@ -90,7 +89,7 @@ a:hover ~ .cursor-follower, .cursor-follower.active {
 .nav a:hover::after { width: 100%; }
 
 /* --- ハンバーガーメニュー --- */
-.hamburger { display: none; cursor: none; width: 30px; height: 20px; position: relative; z-index: 200; }
+.hamburger { display: none; cursor: pointer; width: 30px; height: 20px; position: relative; z-index: 200; }
 .hamburger span {
     display: block; width: 100%; height: 2px; background-color: var(--primary-color);
     position: absolute; transition: 0.3s;
@@ -398,7 +397,7 @@ body, .section {
     display: inline-block; padding: 15px 50px;
     border: 1px solid var(--accent-color); color: var(--accent-color);
     font-family: 'Montserrat', sans-serif; font-weight: bold;
-    background: transparent; transition: 0.3s; cursor: none;
+    background: transparent; transition: 0.3s; cursor: pointer;
 }
 .btn-primary:hover { background: var(--accent-color); color: var(--white); }
 
