@@ -1,36 +1,40 @@
 <?php
 // includes/footer.php
+$is_home = !empty($is_home_page);
 ?>
-    <footer class="footer">
+    <footer class="footer <?php echo $is_home ? 'vh-footer' : ''; ?>">
         <div class="container">
             <div class="footer-grid">
-                
+
                 <div class="footer-brand">
-                    <h2 class="footer-logo"><a href="index.php"><img src="assets/images/base/logo.png" alt="VOYAFT" style="height: 40px; width: auto;"></a></h2>
+                    <h2 class="footer-logo">
+                        <a href="index.php">
+                            <img src="assets/images/base/logo.png" alt="VOYAFT" style="height: 38px; width: auto;">
+                        </a>
+                    </h2>
                     <p class="footer-desc">
-                        Logic & Nature.<br>
-                        論理と感性を融合させる<br>
-                        Webクリエイターのポートフォリオ。
+                        AI × Web Engineering Studio.<br>
+                        AIとWeb技術で、ビジネスが自走する仕組みを設計・実装します。
                     </p>
                 </div>
 
                 <div class="footer-nav">
-                    <h3 class="footer-title">Sitemap</h3>
+                    <h3 class="footer-title">Menu</h3>
                     <ul>
-                        <li><a href="index.php">Home</a></li>
-                        <li><a href="index.php#about">About Me</a></li>
-                        <li><a href="works.php">Works</a></li>
-                        <li><a href="blog.php">Blog & News</a></li>
-                        <li><a href="contact.php">Contact</a></li>
+                        <li><a href="index.php#capabilities">Capabilities（できること）</a></li>
+                        <li><a href="index.php#lab">Live Demo（体験デモ）</a></li>
+                        <li><a href="index.php#ai-workflow">AI Workflow（AI活用）</a></li>
+                        <li><a href="about.php">About</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-nav">
-                    <h3 class="footer-title">Works Category</h3>
+                    <h3 class="footer-title">Contents</h3>
                     <ul>
-                        <li><a href="index.php#works">Web Creative</a></li>
-                        <li><a href="index.php#works">Marketing</a></li>
-                        <li><a href="index.php#works">Graphic / Photo</a></li>
+                        <li><a href="works.php">Works（事例一覧）</a></li>
+                        <li><a href="blog.php">Insights（ブログ）</a></li>
+                        <li><a href="demo-chat.php">AI Chat Demo</a></li>
+                        <li><a href="contact.php">Contact（無料相談）</a></li>
                     </ul>
                 </div>
 
@@ -40,91 +44,103 @@
                         <li>
                             <a href="https://travel.voyaft.com/" target="_blank" rel="noopener" class="travel-link">
                                 <i class="fas fa-plane-departure"></i> Travel Blog
-                                <span class="sub-text">旅と写真の記録</span>
+                                <span class="sub-text">旅と写真の記録（別サイト）</span>
                             </a>
                         </li>
-                        </ul>
+                    </ul>
                 </div>
 
             </div>
-            
+
             <div class="footer-bottom">
-                <p>&copy; <?php echo date('Y'); ?> voyaft All Rights Reserved.</p>
+                <p>&copy; <?php echo date('Y'); ?> VOYAFT All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
-    <script src="./assets/js/script.js"></script>
+    <?php if (!$is_home): ?>
+        <script src="./assets/js/script.js"></script>
+    <?php else: ?>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // モバイルメニュー開閉
+                var hamburger = document.getElementById('hamburger');
+                var nav = document.getElementById('nav');
+                var header = document.getElementById('siteHeader');
 
-    <script>
-        // ローディング処理 (パーセンテージ付き)
-        document.addEventListener('DOMContentLoaded', function() {
-            const percentElement = document.getElementById('loading-percent');
-            const overlay = document.getElementById('loading-overlay');
-            let progress = 0;
-            
-            // 1. 疑似カウントアップ (読み込み完了前)
-            // 10msごとにランダムに数値を増やし、99%で止める
-            const timer = setInterval(() => {
-                if (progress < 99) {
-                    progress += Math.random() * 2; // ランダムに進める
-                    if (progress > 99) progress = 99;
-                    if (percentElement) {
-                        percentElement.textContent = Math.floor(progress) + '%';
-                    }
-                }
-            }, 50);
-
-            // 2. 読み込み完了時の処理
-            window.addEventListener('load', function() {
-                // タイマーを止めて100%にする
-                clearInterval(timer);
-                if (percentElement) {
-                    percentElement.textContent = '100%';
-                }
-
-                // 100%を見せるために少し待ってから消す
-                setTimeout(() => {
-                    if (overlay) {
-                        overlay.classList.add('loaded');
-                    }
-                }, 400); // 0.4秒待機
-
-                // フェードアウト後に削除
-                if (overlay) {
-                    overlay.addEventListener('transitionend', function() {
-                        overlay.remove();
+                if (hamburger && nav) {
+                    hamburger.addEventListener('click', function() {
+                        hamburger.classList.toggle('active');
+                        nav.classList.toggle('active');
+                    });
+                    nav.querySelectorAll('a').forEach(function(link) {
+                        link.addEventListener('click', function() {
+                            hamburger.classList.remove('active');
+                            nav.classList.remove('active');
+                        });
                     });
                 }
-            });
-        });
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const categoryCards = document.querySelectorAll('.category-card');
-            const targetSection = document.getElementById('works');
+                // スクロール時のヘッダー状態切替
+                function onScroll() {
+                    if (!header) return;
+                    if (window.scrollY > 40) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                }
+                window.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
 
-            categoryCards.forEach(card => {
-                // (e) を追加してイベントを受け取る
-                card.addEventListener('click', (e) => {
-                    
-                    // 【重要】ブラウザの瞬間移動（標準のリンク動作）をここでストップ！
-                    e.preventDefault(); 
+                // ヒーロー背景スライドショー（Swiper）
+                if (document.querySelector('.heroSwiper') && typeof Swiper !== 'undefined') {
+                    new Swiper('.heroSwiper', {
+                        loop: true,
+                        effect: 'fade',
+                        autoplay: { delay: 4500, disableOnInteraction: false },
+                        speed: 1200
+                    });
+                }
 
-                    // ヘッダーが固定されている場合は、その高さ分（例: 80px）ズラす
-                    const headerOffset = 80; 
-                    const elementPosition = targetSection.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                // Works カテゴリフィルター
+                var filterBtns = document.querySelectorAll('.vh-filter-btn');
+                var workCards = document.querySelectorAll('.vh-work-card');
+                filterBtns.forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        var target = btn.getAttribute('data-filter');
+                        filterBtns.forEach(function(b) { b.classList.remove('active'); });
+                        btn.classList.add('active');
 
-                    // ゆるっとスクロールを実行
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: "smooth"
+                        workCards.forEach(function(card) {
+                            var group = card.getAttribute('data-group');
+                            if (target === 'all' || group === target) {
+                                card.style.display = '';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        });
                     });
                 });
+
+                // スクロールフェードイン（IntersectionObserver）
+                var revealTargets = document.querySelectorAll('.vh-reveal');
+                if ('IntersectionObserver' in window) {
+                    var io = new IntersectionObserver(function(entries) {
+                        entries.forEach(function(entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                io.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.12 });
+                    revealTargets.forEach(function(el) { io.observe(el); });
+                } else {
+                    revealTargets.forEach(function(el) { el.classList.add('is-visible'); });
+                }
             });
-        });
-    </script>
+        </script>
+    <?php endif; ?>
 </body>
 </html>
