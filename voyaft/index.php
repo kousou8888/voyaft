@@ -1,5 +1,5 @@
 <?php
-// voyaft/index.php - VOYAFT Portfolio Top (AI × Web Engineering Studio)
+// voyaft/index.php - VOYAFT Portfolio Top (Web Engineering & Direction)
 
 require_once dirname(__DIR__) . '/config/paths.php';
 
@@ -7,12 +7,15 @@ require_once dirname(__DIR__) . '/config/paths.php';
 $works_json  = PORTFOLIO_DATA_DIR . '/works.json';
 $blog_json   = PORTFOLIO_DATA_DIR . '/blog.json';
 $hero_file   = PORTFOLIO_DATA_DIR . '/hero.json';
-$models_json = PORTFOLIO_DATA_DIR . '/3d_models.json';
 
-// ヒーロー背景設定
+// ヒーロー背景設定（未設定時は元のKV画像 asian_voyaft_kv.jpeg を使用）
+$default_kv = file_exists(__DIR__ . '/assets/images/asian_voyaft_kv.jpeg')
+    ? 'assets/images/asian_voyaft_kv.jpeg'
+    : 'assets/images/bright_horizon.jpg';
+
 $hero_data  = file_exists($hero_file) ? (json_decode(file_get_contents($hero_file), true) ?: []) : [];
 $hero_type  = $hero_data['type'] ?? 'image';
-$hero_media = $hero_data['media'] ?? ['assets/images/bright_horizon.jpg'];
+$hero_media = !empty($hero_data['media']) ? $hero_data['media'] : [$default_kv];
 
 // Worksデータ取得
 $top_works = [];
@@ -35,17 +38,6 @@ if (file_exists($works_json)) {
     $top_works = array_slice($top_works, 0, 6);
 }
 
-// 3D物件データ（デモ導線用）
-$featured_3d_url = 'contact.php';
-$featured_3d_label = '3Dビューワーについて相談する';
-if (file_exists($models_json)) {
-    $models_data = json_decode(file_get_contents($models_json), true) ?: [];
-    if (!empty($models_data[0]['id'])) {
-        $featured_3d_url = 'property_detail.php?id=' . urlencode($models_data[0]['id']);
-        $featured_3d_label = '3D空間デモを体験する';
-    }
-}
-
 // Blogデータ取得（最新5件）
 $blog_posts = [];
 if (file_exists($blog_json)) {
@@ -56,13 +48,13 @@ if (file_exists($blog_json)) {
     $blog_posts = array_slice($blog_data, 0, 5);
 }
 
-// ヘッダー読み込み（トップ専用デザインを有効化）
+// ヘッダー読み込み
 $is_home_page = true;
-$page_title   = 'AI × Web Engineering Studio';
+$page_title   = 'Web Engineering & Direction';
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-    <!-- ===== 1. HERO SECTION ===== -->
+    <!-- ===== 1. HERO SECTION（元のKV画像＋VOYAFTコンセプト） ===== -->
     <section id="hero" class="vh-hero">
         <?php if ($hero_type === 'video' && !empty($hero_media[0])): ?>
             <video class="vh-hero-video" src="<?php echo htmlspecialchars($hero_media[0]); ?>" autoplay loop muted playsinline></video>
@@ -77,32 +69,31 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
             </div>
         <?php else: ?>
-            <div class="vh-hero-bg" style="background-image: url('<?php echo htmlspecialchars($hero_media[0] ?? 'assets/images/bright_horizon.jpg'); ?>');"></div>
+            <div class="vh-hero-bg" style="background-image: url('<?php echo htmlspecialchars($hero_media[0] ?? $default_kv); ?>');"></div>
         <?php endif; ?>
 
         <div class="vh-hero-overlay"></div>
-        <div class="vh-hero-grid"></div>
 
         <div class="container">
             <div class="vh-hero-content">
                 <div class="vh-badge">
                     <span class="vh-badge-dot"></span>
-                    AI-DRIVEN WEB ENGINEERING STUDIO
+                    WEB ENGINEERING &amp; DIRECTION
                 </div>
 
                 <h2 class="vh-hero-title">
-                    AIとWeb技術で、<br>
-                    <span class="vh-text-grad">ビジネスが自走する仕組み</span>を設計する。
+                    Blueprint<br>
+                    for <span class="vh-text-grad">Voyage.</span>
                 </h2>
 
                 <p class="vh-hero-desc">
-                    「作りました」を並べるだけでなく、「あなたのビジネスで何ができるか」を動くデモで提案します。
-                    AI接客チャット、3D空間ビューワー、保守費ゼロの軽量独自CMS、AI駆動の高速Web開発まで一貫して構築します。
+                    ビジネスという終わりのない旅路に、極めて緻密な設計図を。<br>
+                    Webサイト構築・軽量CMS・3D表現・業務効率化まで、確かな技術と視点で「成果につながる仕組み」を設計します。
                 </p>
 
                 <div class="vh-hero-actions">
-                    <a href="#lab" class="vh-btn vh-btn-primary">
-                        <i class="fas fa-play-circle"></i> 動くデモを体験する
+                    <a href="#capabilities" class="vh-btn vh-btn-primary">
+                        できることを見る <i class="fas fa-arrow-down"></i>
                     </a>
                     <a href="contact.php" class="vh-btn vh-btn-ghost">
                         無料相談・お問い合わせ <i class="fas fa-arrow-right"></i>
@@ -111,31 +102,31 @@ require_once __DIR__ . '/includes/header.php';
 
                 <div class="vh-hero-pillars">
                     <div class="vh-pillar-item">
-                        <div class="vh-pillar-icon"><i class="fas fa-robot"></i></div>
+                        <div class="vh-pillar-icon"><i class="fas fa-drafting-compass"></i></div>
                         <div class="vh-pillar-text">
-                            <strong>AI接客・業務自動化</strong>
-                            <span>24時間対応チャット・DX</span>
+                            <strong>Webサイト設計・開発</strong>
+                            <span>コーポレート・LP・CRM</span>
+                        </div>
+                    </div>
+                    <div class="vh-pillar-item">
+                        <div class="vh-pillar-icon"><i class="fas fa-sliders-h"></i></div>
+                        <div class="vh-pillar-text">
+                            <strong>軽量・独自CMS構築</strong>
+                            <span>DB不要・高セキュリティ</span>
                         </div>
                     </div>
                     <div class="vh-pillar-item">
                         <div class="vh-pillar-icon"><i class="fas fa-cube"></i></div>
                         <div class="vh-pillar-text">
-                            <strong>3D Web空間体験</strong>
+                            <strong>3D空間・体験設計</strong>
                             <span>物件・店舗のWebGL表示</span>
                         </div>
                     </div>
                     <div class="vh-pillar-item">
-                        <div class="vh-pillar-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="vh-pillar-icon"><i class="fas fa-cogs"></i></div>
                         <div class="vh-pillar-text">
-                            <strong>軽量・独自CMS構築</strong>
-                            <span>DB不要・高速・低保守</span>
-                        </div>
-                    </div>
-                    <div class="vh-pillar-item">
-                        <div class="vh-pillar-icon"><i class="fas fa-code-branch"></i></div>
-                        <div class="vh-pillar-text">
-                            <strong>AI駆動の高速開発</strong>
-                            <span>企画〜自動デプロイまで</span>
+                            <strong>業務効率化・AI活用</strong>
+                            <span>問い合わせ自動化・運用改善</span>
                         </div>
                     </div>
                 </div>
@@ -150,185 +141,164 @@ require_once __DIR__ . '/includes/header.php';
                 <span class="vh-eyebrow">Capabilities</span>
                 <h2 class="vh-section-title">こういうサイト・仕組みが作れます</h2>
                 <p class="vh-section-lead">
-                    ただ見た目が綺麗なページを作るのではなく、「問い合わせが増える」「更新がラクになる」「業務が自動化する」実装をゴールに設計します。
+                    見た目の美しさだけでなく、「運用のしやすさ」「保守コストの最適化」「問い合わせや成果への導線」まで見据えたWeb構築を行います。
                 </p>
             </div>
 
             <div class="vh-cap-grid">
                 <article class="vh-cap-card vh-reveal">
-                    <div class="vh-cap-icon"><i class="fas fa-comments"></i></div>
-                    <h3>24時間営業・AI接客チャット導入</h3>
+                    <div class="vh-cap-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>成果を見据えたWebサイト・LP・HTMLメール構築</h3>
                     <p>
-                        よくある質問への自動回答や、見込み客のヒアリングをAIチャットが24時間対応。
-                        既存サイトへの組み込みから、自社データに合わせたチューニングまで対応できます。
+                        コーポレートサイトや商材LPの設計・実装から、顧客との継続接点をつくるHTMLメール運用まで対応。
+                        情報整理からレスポンシブ実装、検証環境を使った安全な運用体制まで整えます。
                     </p>
                     <div class="vh-cap-tags">
-                        <span>AIチャットボット</span>
-                        <span>問い合わせ自動化</span>
-                        <span>既存サイト組込OK</span>
+                        <span>コーポレート / LP</span>
+                        <span>HTMLメール構築</span>
+                        <span>レスポンシブ設計</span>
                     </div>
-                    <a href="demo-chat.php" class="vh-cap-link">
-                        チャットデモを試す <i class="fas fa-arrow-right"></i>
+                    <a href="works.php" class="vh-cap-link">
+                        関連する事例を見る <i class="fas fa-arrow-right"></i>
+                    </a>
+                </article>
+
+                <article class="vh-cap-card emerald vh-reveal">
+                    <div class="vh-cap-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>保守費を抑える軽量・独自CMSと管理画面</h3>
+                    <p>
+                        WordPressのプラグイン更新やDB保守に悩まされない、軽量JSONベースのオリジナル管理システムを構築。
+                        認証情報や運用データをドメイン外へ分離するなど、実運用に耐えるセキュリティ設計を標準で行います。
+                    </p>
+                    <div class="vh-cap-tags">
+                        <span>DB不要・高速動作</span>
+                        <span>オリジナル管理画面</span>
+                        <span>ドメイン外データ分離</span>
+                    </div>
+                    <a href="contact.php" class="vh-cap-link">
+                        構成について相談する <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
 
                 <article class="vh-cap-card cyan vh-reveal">
                     <div class="vh-cap-icon"><i class="fas fa-cubes"></i></div>
-                    <h3>3D空間ビューワー・体験型Webサイト</h3>
+                    <h3>3D空間ビューワー・インタラクティブ表現</h3>
                     <p>
-                        不動産物件・ショールーム・店舗空間を、専用アプリ不要でブラウザ上からインタラクティブに閲覧できる3Dビューワーを構築。
-                        写真だけでは伝わらない空間価値を届けます。
+                        不動産物件・ショールーム・店舗空間などを、専用アプリ不要でブラウザ上から自由に閲覧できる3Dビューワーを構築。
+                        写真だけでは伝わりにくい空間の魅力や奥行きを直感的に届けます。
                     </p>
                     <div class="vh-cap-tags">
                         <span>Three.js / WebGL</span>
-                        <span>3Dモデル管理</span>
-                        <span>スマホ対応</span>
+                        <span>3Dモデル管理連携</span>
+                        <span>PC・スマホ対応</span>
                     </div>
-                    <a href="<?php echo htmlspecialchars($featured_3d_url); ?>" class="vh-cap-link">
-                        <?php echo htmlspecialchars($featured_3d_label); ?> <i class="fas fa-arrow-right"></i>
-                    </a>
-                </article>
-
-                <article class="vh-cap-card emerald vh-reveal">
-                    <div class="vh-cap-icon"><i class="fas fa-sliders-h"></i></div>
-                    <h3>保守費ゼロ・超軽量の独自管理システム</h3>
-                    <p>
-                        WordPress のような重いDB管理やプラグイン脆弱性対応が不要な、軽量JSONベースのオリジナルCMSを構築。
-                        ドメイン外へのデータ分離などセキュリティ設計まで含めて提供します。
-                    </p>
-                    <div class="vh-cap-tags">
-                        <span>DB不要・高速</span>
-                        <span>直感的な管理画面</span>
-                        <span>高セキュリティ分離</span>
-                    </div>
-                    <a href="#lab" class="vh-cap-link">
-                        このサイトの仕組みを見る <i class="fas fa-arrow-right"></i>
+                    <a href="contact.php" class="vh-cap-link">
+                        導入イメージを相談する <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
 
                 <article class="vh-cap-card amber vh-reveal">
-                    <div class="vh-cap-icon"><i class="fas fa-rocket"></i></div>
-                    <h3>成果直結のLP制作・HTMLメール・運用自動化</h3>
+                    <div class="vh-cap-icon"><i class="fas fa-comments"></i></div>
+                    <h3>問い合わせ効率化・AIチャット導入支援</h3>
                     <p>
-                        商材の魅力を伝えるLP制作、開封率を意識したHTMLメール構築、GitHub Actions を用いたステージング検証〜本番運用の仕組み化まで一気通貫で支援します。
+                        よくある質問への一次対応を自動化するチャットUIの導入や、フォーム運用・デプロイ作業の自動化など、日々の業務負荷を下げる仕組みづくりに対応。
+                        必要な箇所に的確にAIや自動化技術を取り入れます。
                     </p>
                     <div class="vh-cap-tags">
-                        <span>LP / コーポレート</span>
-                        <span>HTMLメール運用</span>
-                        <span>CI/CD自動デプロイ</span>
+                        <span>チャットUI導入</span>
+                        <span>運用フロー自動化</span>
+                        <span>既存サイト組込可</span>
                     </div>
                     <a href="contact.php" class="vh-cap-link">
-                        制作・改善を相談する <i class="fas fa-arrow-right"></i>
+                        業務改善を相談する <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- ===== 3. INTERACTIVE LAB（その場で触れるライブデモ） ===== -->
-    <section id="lab" class="vh-section vh-section-dark">
+    <!-- ===== 3. CONCEPT（VOYAFTの理念） ===== -->
+    <section id="concept" class="vh-section vh-section-dark">
         <div class="container">
             <div class="vh-section-head vh-reveal">
-                <span class="vh-eyebrow">Interactive Lab</span>
-                <h2 class="vh-section-title">言葉より先に、動くデモを体験してください</h2>
-                <p class="vh-section-lead">
-                    実際にブラウザ上で操作できるサンプルを公開しています。導入後のイメージをそのまま体感いただけます。
-                </p>
+                <span class="vh-eyebrow">Concept</span>
+                <h2 class="vh-section-title">VOYAFT の理念</h2>
             </div>
 
-            <div class="vh-lab-grid">
-                <div class="vh-lab-card vh-reveal">
-                    <span class="vh-lab-label"><i class="fas fa-circle" style="font-size:0.5rem;"></i> LIVE DEMO 01</span>
-                    <h3>AI 接客チャットボット</h3>
+            <div class="vh-concept-grid">
+                <div class="vh-concept-text vh-reveal">
+                    <h3 class="vh-concept-subtitle">未知の世界を旅するように、<br>緻密な海図を描く。</h3>
                     <p>
-                        Webサイト右下に設置して24時間お客様対応を行うAIチャットUIの動作デモ。自然な会話フローと案内体験を確認できます。
+                        新しいビジネスやプロジェクトは、まるで未知の海へ出航する「Voyage（旅）」のようです。私自身も旅を愛し、新しい景色に出会う高揚感を大切にしています。<br><br>
+                        しかし、その航海を成功させるには、精巧なコンパスと「Draft（設計図）」が不可欠です。「VOYAFT」は、旅のワクワク感と、ミリ単位で組み上げるWeb制作の「Craft（技術）」を掛け合わせて生まれました。<br>
+                        BtoBビジネスにおける信頼と成果を、確かな設計力でナビゲートします。
                     </p>
-                    <a href="demo-chat.php" class="vh-lab-cta">
-                        <i class="fas fa-comments"></i> デモを動かしてみる
+                    <ul class="vh-concept-tags">
+                        <li>#Webサイト設計</li>
+                        <li>#HTMLメール構築</li>
+                        <li>#システムデザイン</li>
+                        <li>#運用改善</li>
+                    </ul>
+                    <a href="about.php" class="vh-btn vh-btn-ghost">
+                        VOYAFT について詳しく見る <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
 
-                <div class="vh-lab-card vh-reveal">
-                    <span class="vh-lab-label"><i class="fas fa-circle" style="font-size:0.5rem;"></i> LIVE DEMO 02</span>
-                    <h3>3D 空間ビューワー（WebGL）</h3>
-                    <p>
-                        ブラウザ上で3D空間モデルをグリグリ操作できる物件・空間ビューワー。管理画面から3Dモデルを追加・更新できる仕組みも統合しています。
-                    </p>
-                    <a href="<?php echo htmlspecialchars($featured_3d_url); ?>" class="vh-lab-cta">
-                        <i class="fas fa-cube"></i> <?php echo htmlspecialchars($featured_3d_label); ?>
-                    </a>
-                </div>
-
-                <div class="vh-lab-card vh-reveal">
-                    <span class="vh-lab-label"><i class="fas fa-circle" style="font-size:0.5rem;"></i> ARCHITECTURE 03</span>
-                    <h3>このサイト自体が独自CMS</h3>
-                    <p>
-                        公開領域とデータ領域を物理分離した高セキュリティ構成、専用管理画面、GitHub Actionsによる自動ステージング反映で実際に運用しています。
-                    </p>
-                    <a href="contact.php" class="vh-lab-cta">
-                        <i class="fas fa-envelope"></i> 同じ仕組みで相談する
-                    </a>
+                <div class="vh-concept-img-wrap vh-reveal">
+                    <img src="assets/images/voyaft_concept.jpg" alt="VOYAFT Concept">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== 4. HOW I WORK WITH AI（AIを使って、こんなことをしています） ===== -->
-    <section id="ai-workflow" class="vh-section">
+    <!-- ===== 4. PROCESS（制作の進め方・品質とスピードの両立） ===== -->
+    <section id="process" class="vh-section">
         <div class="container">
             <div class="vh-section-head vh-reveal">
-                <span class="vh-eyebrow">How I Work with AI</span>
-                <h2 class="vh-section-title">AIを使って、こんなことをしています</h2>
+                <span class="vh-eyebrow">Process</span>
+                <h2 class="vh-section-title">確かな設計力と、効率的な制作プロセス</h2>
                 <p class="vh-section-lead">
-                    制作の裏側でも最新のAIエージェントをフル活用。従来の制作フローより圧倒的に速く、手戻りの少ない開発を実現しています。
+                    要件定義から実装・公開後の運用まで、手戻りの少ない透明性の高いプロセスで進めます。
                 </p>
             </div>
 
             <div class="vh-ai-steps">
                 <div class="vh-ai-step vh-reveal">
                     <span class="vh-step-num">STEP 01</span>
-                    <h3>AI壁打ちによる要件整理</h3>
+                    <h3>課題整理・情報設計</h3>
                     <p>
-                        ヒアリングした課題やメモをAIで構造化。ターゲット設計・サイト構成案・コピーのたたき台を最短即日で可視化します。
+                        ヒアリングをもとに目的とターゲットを整理し、サイトの構成案や導線設計（海図）を明確に描きます。
                     </p>
                 </div>
 
                 <div class="vh-ai-step vh-reveal">
                     <span class="vh-step-num">STEP 02</span>
-                    <h3>動くプロトタイプを即試作</h3>
+                    <h3>プロトタイプで早期合意</h3>
                     <p>
-                        静止画デザインだけで進めず、実際にブラウザで触れるプロトタイプを早期に共有。「思っていたのと違う」を防ぎます。
+                        早い段階でブラウザ上で確認できるプロトタイプを共有し、認識のズレを防ぎながら細部を詰めます。
                     </p>
                 </div>
 
                 <div class="vh-ai-step vh-reveal">
                     <span class="vh-step-num">STEP 03</span>
-                    <h3>AI駆動エンジニアリング</h3>
+                    <h3>堅実な設計・実装</h3>
                     <p>
-                        AIの実装スピードと、エンジニアのセキュリティ設計・保守性判断を掛け合わせ、品質を落とさず短納期で組み上げます。
+                        保守性やセキュリティ（データ分離・スパム対策等）を重視して実装。必要に応じてAIツールも補助的に活用し、検証精度とスピードを高めます。
                     </p>
                 </div>
 
                 <div class="vh-ai-step vh-reveal">
                     <span class="vh-step-num">STEP 04</span>
-                    <h3>運用・検証の自動化</h3>
+                    <h3>テスト環境検証・運用定着</h3>
                     <p>
-                        ステージング環境への自動デプロイや、公開後の記事更新・問い合わせ対応まで、運用負荷を下げる仕組みごと納品します。
+                        ステージング環境で事前確認を行ったうえで本番反映。公開後の更新や改善がスムーズに回る体制を整えます。
                     </p>
-                </div>
-            </div>
-
-            <div class="vh-ai-note vh-reveal">
-                <i class="fas fa-shield-alt"></i>
-                <div>
-                    <strong>AI任せにしない、確かな設計品質。</strong>
-                    認証情報のドメイン外分離、フォームのスパム対策、バックアップ保護など、実運用で事故を起こさない基盤設計はエンジニアの責任として徹底しています。
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== 5. SELECTED WORKS（制作事例・裏付け） ===== -->
+    <!-- ===== 5. SELECTED WORKS（制作事例） ===== -->
     <section id="works" class="vh-section" style="background: #ffffff; border-top: 1px solid var(--vh-border); border-bottom: 1px solid var(--vh-border);">
         <div class="container">
             <div class="vh-section-head vh-reveal">
@@ -341,9 +311,9 @@ require_once __DIR__ . '/includes/header.php';
 
             <div class="vh-filter-bar vh-reveal">
                 <button type="button" class="vh-filter-btn active" data-filter="all">すべて</button>
-                <button type="button" class="vh-filter-btn" data-filter="ai">AI・自動化</button>
-                <button type="button" class="vh-filter-btn" data-filter="mail">メール・CRM</button>
                 <button type="button" class="vh-filter-btn" data-filter="web">Web・LP</button>
+                <button type="button" class="vh-filter-btn" data-filter="mail">メール・CRM</button>
+                <button type="button" class="vh-filter-btn" data-filter="ai">AI・自動化</button>
             </div>
 
             <?php if (empty($top_works)): ?>
@@ -386,7 +356,7 @@ require_once __DIR__ . '/includes/header.php';
                 <span class="vh-eyebrow">Insights</span>
                 <h2 class="vh-section-title">ノウハウ・記事発信</h2>
                 <p class="vh-section-lead">
-                    AI活用・Web制作・業務自動化に関する実践メモを発信しています。
+                    Web設計・運用改善・技術検証に関する記事を発信しています。
                 </p>
             </div>
 
@@ -420,8 +390,8 @@ require_once __DIR__ . '/includes/header.php';
             <div class="vh-cta-box vh-reveal">
                 <h2>「こんな仕組み作れる？」から<br>お気軽にご相談ください。</h2>
                 <p>
-                    AIチャット導入、3D空間ビューワー、既存サイトの刷新、業務自動化まで。
-                    要件が固まっていない段階でも、実現方法と概算イメージを一緒に整理します。
+                    Webサイトの新規構築やリニューアル、軽量CMSの導入、3D表現や業務の自動化まで。
+                    要件が固まっていない段階でも、最適な進め方を一緒に整理します。
                 </p>
                 <a href="contact.php" class="vh-btn vh-btn-primary">
                     無料相談・お問い合わせへ <i class="fas fa-arrow-right"></i>

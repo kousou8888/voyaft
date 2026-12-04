@@ -66,8 +66,9 @@ img {
     border-bottom: 1px solid transparent;
 }
 
-.vh-header.scrolled {
-    background: rgba(7, 11, 20, 0.85);
+.vh-header.scrolled,
+.vh-header.is-solid {
+    background: rgba(7, 11, 20, 0.92);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     padding: 12px 0;
@@ -178,7 +179,7 @@ img {
     background-size: cover;
     background-position: center;
     z-index: 0;
-    opacity: 0.32;
+    opacity: 0.78;
 }
 
 .vh-hero-slideshow .swiper-slide-bg {
@@ -193,9 +194,8 @@ img {
     inset: 0;
     z-index: 1;
     background:
-        radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.25), transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.2), transparent 45%),
-        linear-gradient(180deg, rgba(7, 11, 20, 0.72) 0%, rgba(7, 11, 20, 0.94) 100%);
+        linear-gradient(105deg, rgba(7, 11, 20, 0.82) 0%, rgba(7, 11, 20, 0.56) 55%, rgba(7, 11, 20, 0.42) 100%),
+        linear-gradient(180deg, rgba(7, 11, 20, 0.35) 0%, rgba(7, 11, 20, 0.72) 100%);
 }
 
 .vh-hero-grid {
@@ -889,8 +889,112 @@ img {
     transform: translateY(0);
 }
 
+/* ===== Concept Section (VOYAFT Philosophy) ===== */
+.vh-concept-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.vh-concept-subtitle {
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 700;
+    line-height: 1.45;
+    margin: 0 0 22px;
+    color: #ffffff;
+}
+
+.vh-concept-text p {
+    color: #cbd5e1;
+    font-size: 0.96rem;
+    line-height: 1.95;
+    margin: 0 0 26px;
+}
+
+.vh-concept-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+}
+
+.vh-concept-tags li {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+}
+
+.vh-concept-img-wrap {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.vh-concept-img-wrap img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* ===== Subpage Unified Tone & Manner ===== */
+body.voyaft-subpage {
+    background-color: var(--vh-bg-light) !important;
+    color: var(--vh-text) !important;
+    font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    padding-top: 64px;
+}
+
+body.voyaft-subpage .page-header,
+body.voyaft-subpage .contact-hero,
+body.voyaft-subpage .about-hero,
+body.voyaft-subpage .blog-header,
+body.voyaft-subpage .detail-hero {
+    background: linear-gradient(135deg, #070b14 0%, #0f172a 60%, #1e293b 100%) !important;
+    color: #ffffff !important;
+    padding: 88px 24px 64px !important;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+body.voyaft-subpage .page-header h2,
+body.voyaft-subpage .contact-hero h2,
+body.voyaft-subpage .about-hero h2,
+body.voyaft-subpage .about-hero .catchphrase,
+body.voyaft-subpage .blog-header h2 {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+}
+
+body.voyaft-subpage .page-header p,
+body.voyaft-subpage .contact-hero p,
+body.voyaft-subpage .about-hero p {
+    color: #cbd5e1 !important;
+}
+
+body.voyaft-subpage .btn-primary,
+body.voyaft-subpage .submit-btn {
+    background: var(--vh-grad) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 999px !important;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 992px) {
+    .vh-concept-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
     .vh-hero-pillars {
         grid-template-columns: repeat(2, 1fr);
     }
