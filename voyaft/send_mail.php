@@ -10,6 +10,8 @@ $email = $_POST['email'] ?? '';
 $message = $_POST['message'] ?? '';
 $honeypot = $_POST['honeypot'] ?? '';
 $privacy_agree = $_POST['privacy_agree'] ?? ''; // ★追加: 同意チェック
+$source = $_POST['source'] ?? '';
+$contact_redirect = ($source === 'travel_site') ? 'travel/contact.php' : 'contact.php';
 
 // ▼▼▼ 設定変更箇所（必ず変更してください） ▼▼▼
 $admin_email = "hirotaka@hirotaka.net"; // ★あなたの受信メールアドレス
@@ -18,7 +20,7 @@ $site_name   = "hirotaka.net";      // ★メールの送信者名
 
 // 1. バリデーション
 if (empty($name) || empty($email) || empty($message)) {
-    header("Location: contact.php");
+    header("Location: " . $contact_redirect);
     exit;
 }
 
@@ -26,7 +28,7 @@ if (empty($name) || empty($email) || empty($message)) {
 if (empty($privacy_agree)) {
     $_SESSION['form_inputs'] = ['name' => $name, 'email' => $email, 'message' => $message];
     $_SESSION['error_message'] = "個人情報の取り扱いに同意していただく必要があります。";
-    header("Location: contact.php");
+    header("Location: " . $contact_redirect);
     exit;
 }
 
@@ -38,7 +40,7 @@ if (!empty($honeypot)) exit;
 if (preg_match('/<|>/', $name) || preg_match('/http/i', $name)) {
     $_SESSION['form_inputs'] = ['name' => $name, 'email' => $email, 'message' => $message];
     $_SESSION['error_message'] = "お名前に記号やURLは使用できません。";
-    header("Location: contact.php");
+    header("Location: " . $contact_redirect);
     exit;
 }
 
@@ -46,7 +48,7 @@ if (preg_match('/<|>/', $name) || preg_match('/http/i', $name)) {
 if (!preg_match('/[ぁ-ん]/u', $message)) {
     $_SESSION['form_inputs'] = ['name' => $name, 'email' => $email, 'message' => $message];
     $_SESSION['error_message'] = "お問い合わせ内容は日本語で入力してください。\n（ひらがなを含めてください）";
-    header("Location: contact.php");
+    header("Location: " . $contact_redirect);
     exit;
 }
 
@@ -64,7 +66,7 @@ foreach ($ng_words as $word) {
         $_SESSION['form_inputs'] = ['name' => $name, 'email' => $email, 'message' => $message];
         $_SESSION['error_message'] = "営業・勧誘を目的としたお問い合わせはお断りしております。";
         // ★修正: index.phpではなくcontact.phpに戻す
-        header("Location: contact.php");
+        header("Location: " . $contact_redirect);
         exit;
     }
 }

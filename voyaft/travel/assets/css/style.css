@@ -98,16 +98,49 @@
     margin-bottom: 40px;
 }
 .btn-rust {
-    display: inline-block;
-    padding: 15px 40px;
-    background: var(--accent-rust);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 42px;
+    background: linear-gradient(135deg, #c96218 0%, #9c4208 100%);
     color: #fff;
     font-family: var(--font-head);
     font-weight: 600;
-    letter-spacing: 0.1em;
-    border-radius: 2px;
+    letter-spacing: 0.12em;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 20px rgba(156, 66, 8, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    cursor: pointer;
 }
-.btn-rust:hover { background: #a04e00; color: #fff; }
+.btn-rust::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+.btn-rust:hover {
+    background: linear-gradient(135deg, #d66d20 0%, #ab4a0a 100%);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(156, 66, 8, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-rust:hover::before {
+    left: 140%;
+}
+.btn-rust:active {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(156, 66, 8, 0.3);
+}
 
 /* --- Gallery (Insta-like) -> "Adventures" --- */
 .gallery-section {
@@ -397,10 +430,48 @@
     border-color: var(--accent-dark); outline: none;
 }
 .submit-btn {
-    background: var(--accent-dark); color: #fff; border: none; padding: 15px;
-    font-family: var(--font-head); font-size: 1.1rem; letter-spacing: 0.1em; cursor: pointer; transition: 0.3s; width: 100%;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 17px 32px;
+    background: linear-gradient(135deg, #2b2d2f 0%, #16181a 100%);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(22, 24, 26, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.3s ease;
 }
-.submit-btn:hover { background: var(--accent-rust); }
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+}
+.submit-btn:hover {
+    background: linear-gradient(135deg, #c96218 0%, #9c4208 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(156, 66, 8, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.submit-btn:hover::before {
+    left: 140%;
+}
+.submit-btn:active {
+    transform: translateY(-1px);
+}
 
 
 /* --- Responsive --- */
