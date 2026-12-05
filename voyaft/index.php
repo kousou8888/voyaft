@@ -95,7 +95,7 @@ require_once __DIR__ . '/includes/header.php';
                     <a href="#capabilities" class="vh-btn vh-btn-primary">
                         できることを見る <i class="fas fa-arrow-down"></i>
                     </a>
-                    <a href="contact.php" class="vh-btn vh-btn-ghost">
+                    <a href="contact" class="vh-btn vh-btn-ghost">
                         無料相談・お問い合わせ <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -158,7 +158,7 @@ require_once __DIR__ . '/includes/header.php';
                         <span>HTMLメール構築</span>
                         <span>レスポンシブ設計</span>
                     </div>
-                    <a href="works.php" class="vh-cap-link">
+                    <a href="works" class="vh-cap-link">
                         関連する事例を見る <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
@@ -175,7 +175,7 @@ require_once __DIR__ . '/includes/header.php';
                         <span>オリジナル管理画面</span>
                         <span>ドメイン外データ分離</span>
                     </div>
-                    <a href="contact.php" class="vh-cap-link">
+                    <a href="contact" class="vh-cap-link">
                         構成について相談する <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
@@ -192,7 +192,7 @@ require_once __DIR__ . '/includes/header.php';
                         <span>3Dモデル管理連携</span>
                         <span>PC・スマホ対応</span>
                     </div>
-                    <a href="contact.php" class="vh-cap-link">
+                    <a href="contact" class="vh-cap-link">
                         導入イメージを相談する <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
@@ -209,7 +209,7 @@ require_once __DIR__ . '/includes/header.php';
                         <span>運用フロー自動化</span>
                         <span>既存サイト組込可</span>
                     </div>
-                    <a href="contact.php" class="vh-cap-link">
+                    <a href="contact" class="vh-cap-link">
                         業務改善を相談する <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
@@ -239,7 +239,7 @@ require_once __DIR__ . '/includes/header.php';
                         <li>#システムデザイン</li>
                         <li>#運用改善</li>
                     </ul>
-                    <a href="about.php" class="vh-btn vh-btn-ghost">
+                    <a href="about" class="vh-btn vh-btn-ghost">
                         VOYAFT について詳しく見る <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -317,7 +317,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
 
             <?php if (empty($top_works)): ?>
-                <p style="color: var(--vh-muted);">現在、事例を準備中です。詳細は<a href="contact.php" style="color: var(--vh-primary); text-decoration: underline;">お問い合わせ</a>ください。</p>
+                <p style="color: var(--vh-muted);">現在、事例を準備中です。詳細は<a href="contact" style="color: var(--vh-primary); text-decoration: underline;">お問い合わせ</a>ください。</p>
             <?php else: ?>
                 <div class="vh-works-grid">
                     <?php foreach ($top_works as $item): ?>
@@ -325,7 +325,7 @@ require_once __DIR__ . '/includes/header.php';
                         $img = !empty($item['image']) ? $item['image'] : 'assets/images/bright_horizon.jpg';
                         $work_id = $item['id'] ?? '';
                         ?>
-                        <a href="work_detail.php?id=<?php echo urlencode($work_id); ?>" class="vh-work-card vh-reveal" data-group="<?php echo htmlspecialchars($item['_group']); ?>">
+                        <a href="work_detail?id=<?php echo urlencode($work_id); ?>" class="vh-work-card vh-reveal" data-group="<?php echo htmlspecialchars($item['_group']); ?>">
                             <div class="vh-work-thumb">
                                 <img src="<?php echo htmlspecialchars($img); ?>" alt="<?php echo htmlspecialchars($item['title'] ?? ''); ?>" loading="lazy">
                             </div>
@@ -342,7 +342,7 @@ require_once __DIR__ . '/includes/header.php';
             <?php endif; ?>
 
             <div style="text-align: center; margin-top: 44px;">
-                <a href="works.php" class="vh-btn vh-btn-dark">
+                <a href="works" class="vh-btn vh-btn-dark">
                     すべての事例を見る <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
@@ -367,7 +367,7 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
                 <?php else: ?>
                     <?php foreach ($blog_posts as $post): ?>
-                        <a href="blog_detail.php?id=<?php echo urlencode($post['id'] ?? ''); ?>" class="vh-blog-item">
+                        <a href="blog_detail?id=<?php echo urlencode($post['id'] ?? ''); ?>" class="vh-blog-item">
                             <div class="vh-blog-left">
                                 <span class="vh-blog-date"><?php echo htmlspecialchars($post['date'] ?? ''); ?></span>
                                 <p class="vh-blog-title"><?php echo htmlspecialchars($post['title'] ?? ''); ?></p>
@@ -379,7 +379,7 @@ require_once __DIR__ . '/includes/header.php';
             </div>
 
             <div style="text-align: right; margin-top: 18px;">
-                <a href="blog.php" class="vh-cap-link">すべての記事を見る <i class="fas fa-arrow-right"></i></a>
+                <a href="blog" class="vh-cap-link">すべての記事を見る <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -393,7 +393,7 @@ require_once __DIR__ . '/includes/header.php';
                     Webサイトの新規構築やリニューアル、軽量CMSの導入、3D表現や業務の自動化まで。
                     要件が固まっていない段階でも、最適な進め方を一緒に整理します。
                 </p>
-                <a href="contact.php" class="vh-btn vh-btn-primary">
+                <a href="contact" class="vh-btn vh-btn-primary">
                     無料相談・お問い合わせへ <i class="fas fa-arrow-right"></i>
                 </a>
             </div>

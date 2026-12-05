@@ -228,7 +228,7 @@ require_once __DIR__ . '/includes/header.php';
         <?php if (empty($worksData)): ?>
             <div class="vw-empty">
                 <p style="margin-bottom: 16px;">現在、公開中の制作実例を準備しています。</p>
-                <a href="contact.php" class="vh-btn vh-btn-primary">お問い合わせはこちら</a>
+                <a href="contact" class="vh-btn vh-btn-primary">お問い合わせはこちら</a>
             </div>
         <?php else: ?>
             <div class="vw-grid" id="worksGrid">
@@ -239,7 +239,7 @@ require_once __DIR__ . '/includes/header.php';
                     $techs = array_filter(array_map('trim', explode(',', $work['tech_stack'] ?? '')));
                     $techs = array_slice($techs, 0, 3);
                     ?>
-                    <a href="work_detail.php?id=<?php echo urlencode($work['id'] ?? ''); ?>" class="vw-card" data-cat="<?php echo htmlspecialchars($cat); ?>">
+                    <a href="work_detail?id=<?php echo urlencode($work['id'] ?? ''); ?>" class="vw-card" data-cat="<?php echo htmlspecialchars($cat); ?>">
                         <div class="vw-thumb">
                             <img src="<?php echo htmlspecialchars($thumb); ?>" alt="<?php echo htmlspecialchars($work['title'] ?? ''); ?>" loading="lazy">
                             <span class="vw-cat-badge"><?php echo htmlspecialchars($cat); ?></span>

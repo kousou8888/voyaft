@@ -253,9 +253,9 @@ $hasMockupImages = !empty($work['mockup_pc_image']) && !empty($work['mockup_sp_i
     <div class="vwd-hero-bg" style="background-image: url('<?php echo htmlspecialchars($thumb); ?>');"></div>
     <div class="vwd-hero-inner">
         <div class="vwd-breadcrumb">
-            <a href="index.php">Home</a>
+            <a href="./">Home</a>
             <span>/</span>
-            <a href="works.php">Works</a>
+            <a href="works">Works</a>
             <span>/</span>
             <span>Detail</span>
         </div>
@@ -352,11 +352,11 @@ $hasMockupImages = !empty($work['mockup_pc_image']) && !empty($work['mockup_sp_i
         <div class="vwd-cta">
             <h3>同様のサイト構築・EC開発をご検討中ですか？</h3>
             <p>課題整理や要件定義の段階から、最適な構成と運用設計をご提案します。</p>
-            <a href="contact.php" class="vh-btn vh-btn-primary">無料相談・お問い合わせ <i class="fas fa-arrow-right"></i></a>
+            <a href="contact" class="vh-btn vh-btn-primary">無料相談・お問い合わせ <i class="fas fa-arrow-right"></i></a>
         </div>
 
         <div class="vwd-back-wrap">
-            <a href="works.php" class="vh-btn vh-btn-dark">
+            <a href="works" class="vh-btn vh-btn-dark">
                 <i class="fas fa-th-large"></i> 制作実例一覧に戻る
             </a>
         </div>

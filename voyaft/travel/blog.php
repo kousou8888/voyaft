@@ -91,7 +91,7 @@ include 'includes/header.php';
 <section style="padding: 40px 5%; background: #f4f1ea; border-bottom: 1px solid #e0e0e0;">
     <div style="max-width: 1000px; margin: 0 auto;">
         
-        <form action="blog.php" method="get" style="display:flex; gap:10px; margin-bottom: 20px;">
+        <form action="blog" method="get" style="display:flex; gap:10px; margin-bottom: 20px;">
             <input type="text" name="q" value="<?php echo htmlspecialchars($search_query); ?>" placeholder="Search keywords..." 
                    class="form-control" style="flex:1; border-color:#ccc;">
             <?php if ($category_filter): ?>
@@ -101,9 +101,9 @@ include 'includes/header.php';
         </form>
 
         <div class="category-list" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-            <a href="blog.php" class="cat-pill <?php echo $category_filter === '' ? 'active' : ''; ?>">All</a>
+            <a href="blog" class="cat-pill <?php echo $category_filter === '' ? 'active' : ''; ?>">All</a>
             <?php foreach ($allCategories as $cat): ?>
-                <a href="blog.php?cat=<?php echo urlencode($cat); ?>" class="cat-pill <?php echo $category_filter === $cat ? 'active' : ''; ?>">
+                <a href="blog?cat=<?php echo urlencode($cat); ?>" class="cat-pill <?php echo $category_filter === $cat ? 'active' : ''; ?>">
                     <?php echo htmlspecialchars($cat); ?>
                 </a>
             <?php endforeach; ?>
@@ -116,7 +116,7 @@ include 'includes/header.php';
     <?php if (empty($blogList)): ?>
         <div style="text-align:center; padding:50px; color:#888;">
             <p>No stories found.</p>
-            <a href="blog.php" style="color:var(--accent-rust); text-decoration:underline;">View All Posts</a>
+            <a href="blog" style="color:var(--accent-rust); text-decoration:underline;">View All Posts</a>
         </div>
     <?php else: ?>
         <div class="journal-grid">
@@ -150,7 +150,7 @@ include 'includes/header.php';
                     $mainCat = trim($cats[0]);
                 ?>
                 
-                <a href="blog_detail.php?id=<?php echo $blog['id']; ?>" class="journal-card">
+                <a href="blog_detail?id=<?php echo $blog['id']; ?>" class="journal-card">
                     <div class="journal-thumb">
                         <img src="<?php echo htmlspecialchars($thumb); ?>" alt="<?php echo htmlspecialchars($blog['title']); ?>">
                     </div>

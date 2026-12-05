@@ -64,7 +64,7 @@ include 'includes/header.php';
             WAYFAHIROは、旅と自由、そして新しい発見を記録する場所です。<br>
             カメラを通して見た景色と、そこにある物語をお届けします。
         </p>
-        <a href="about.php" class="btn-rust">READ MORE</a>
+        <a href="about" class="btn-rust">READ MORE</a>
     </section>
 
     <section class="gallery-section">
@@ -135,7 +135,7 @@ include 'includes/header.php';
                         $thumb = 'assets/images/default.jpg';
                     }
                 ?>
-                <a href="blog_detail.php?id=<?php echo $blog['id']; ?>" class="t-blog-card">
+                <a href="blog_detail?id=<?php echo $blog['id']; ?>" class="t-blog-card">
                     <div class="t-blog-thumb">
                         <img src="<?php echo htmlspecialchars($thumb); ?>" alt="thumb">
                     </div>
@@ -147,7 +147,7 @@ include 'includes/header.php';
             <?php endforeach; ?>
         </div>
         <div style="text-align:center; margin-top:50px;">
-            <a href="blog.php" class="btn-rust">VIEW ALL POSTS</a>
+            <a href="blog" class="btn-rust">VIEW ALL POSTS</a>
         </div>
     </section>
 

@@ -2,9 +2,32 @@
 # VOYAFT ステージング環境用 .htaccess
 # ==========================================
 # 使い方:
-# 1. さくらのステージングディレクトリにアップロードし、ファイル名を「.htaccess」に変更してください。
-# 2. ベーシック認証を有効にする場合は、下記 AuthUserFile の <アカウント名> 等を実際のパスに書き換えてください。
+# 1. さくらのステージングディレクトリ（/home/<アカウント>/www/staging/）に「.htaccess」として設置してください。
 #    （※ .htaccess は自動デプロイの除外対象なので、一度サーバーに置けば上書きされません）
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. /index.php への直接アクセスは / へリダイレクト（POST・admin は除外）
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteCond %{REQUEST_URI} !^/admin/ [NC]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php[\s?] [NC]
+RewriteRule ^(.*)index\.php$ /$1 [R=301,L]
+
+# 2. .php 付きURLへの直接アクセスを .php なしへ301リダイレクト（POST・admin・API・メール送信は除外）
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteCond %{REQUEST_URI} !^/admin/ [NC]
+RewriteCond %{REQUEST_URI} !^/api_ [NC]
+RewriteCond %{REQUEST_URI} !^/send_mail\.php$ [NC]
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
+RewriteRule ^(.+)\.php$ /$1 [R=301,L]
+
+# 3. 拡張子なしURLを内部的に .php ファイルへマッピング
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
+</IfModule>
 
 # 検索エンジンにインデックスされないようにする（必須）
 <IfModule mod_headers.c>
@@ -16,8 +39,6 @@
 # AuthName "VOYAFT Staging"
 # AuthUserFile /home/<アカウント名>/www/staging/.htpasswd
 # Require valid-user
-
-# ※ ステージング環境では本番ドメイン（travel.hirotaka.net）への自動リダイレクトは無効化しています
 
 # ファイルアップロード上限等のPHP設定
 # （さくらのPHP環境がCGI版で500エラーになる場合は、以下のphp_value行をコメントアウトし php.ini で設定してください）

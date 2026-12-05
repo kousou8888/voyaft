@@ -139,7 +139,7 @@ include 'includes/header.php';
     <div class="contact break-content scroll-fade">
         <h2>Join The Adventure</h2>
         <p>私たちの旅はまだ始まったばかりです。</p>
-        <a href="contact.php" class="btn-rust mt-4">CONTACT US</a>
+        <a href="contact" class="btn-rust mt-4">CONTACT US</a>
     </div>
 </div>
 

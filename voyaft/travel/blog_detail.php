@@ -366,7 +366,7 @@ h1, h2, h3, h4 { text-transform: none; line-height: 1.4; }
 <nav class="post-nav-container">
     <div class="post-nav-wrapper">
         <?php if ($prevPost): ?>
-            <a href="blog_detail.php?id=<?php echo $prevPost['id']; ?>" class="post-nav-link prev">
+            <a href="blog_detail?id=<?php echo $prevPost['id']; ?>" class="post-nav-link prev">
                 <span class="label"><i class="fas fa-long-arrow-alt-left"></i> OLDER STORY</span>
                 <span class="title"><?php echo htmlspecialchars($prevPost['title']); ?></span>
             </a>
@@ -375,7 +375,7 @@ h1, h2, h3, h4 { text-transform: none; line-height: 1.4; }
         <?php endif; ?>
 
         <?php if ($nextPost): ?>
-            <a href="blog_detail.php?id=<?php echo $nextPost['id']; ?>" class="post-nav-link next">
+            <a href="blog_detail?id=<?php echo $nextPost['id']; ?>" class="post-nav-link next">
                 <span class="label">NEWER STORY <i class="fas fa-long-arrow-alt-right"></i></span>
                 <span class="title"><?php echo htmlspecialchars($nextPost['title']); ?></span>
             </a>
@@ -405,7 +405,7 @@ h1, h2, h3, h4 { text-transform: none; line-height: 1.4; }
                         $thumb = 'assets/images/default.jpg';
                     }
                 ?>
-                <a href="blog_detail.php?id=<?php echo $rel['id']; ?>" class="journal-card">
+                <a href="blog_detail?id=<?php echo $rel['id']; ?>" class="journal-card">
                     <div class="journal-thumb" style="height:200px;">
                         <img src="<?php echo htmlspecialchars($thumb); ?>" alt="img">
                     </div>
@@ -420,7 +420,7 @@ h1, h2, h3, h4 { text-transform: none; line-height: 1.4; }
         </div>
     </div>
     <div style="text-align:center; margin-top:50px;">
-        <a href="blog.php" class="btn-rust">BACK TO POSTS</a>
+        <a href="blog" class="btn-rust">BACK TO POSTS</a>
     </div>
 </section>
 <?php endif; ?>

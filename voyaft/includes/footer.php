@@ -8,7 +8,7 @@ $is_home = !empty($is_home_page);
 
                 <div class="footer-brand">
                     <h2 class="footer-logo">
-                        <a href="index.php">
+                        <a href="./">
                             <img src="assets/images/base/logo.png" alt="VOYAFT" style="height: 36px; width: auto;">
                         </a>
                     </h2>
@@ -22,19 +22,19 @@ $is_home = !empty($is_home_page);
                 <div class="footer-nav">
                     <h3 class="footer-title">Menu</h3>
                     <ul>
-                        <li><a href="index.php#capabilities">Capabilities（できること）</a></li>
-                        <li><a href="index.php#concept">Concept（理念）</a></li>
-                        <li><a href="index.php#process">Process（制作の進め方）</a></li>
-                        <li><a href="about.php">About</a></li>
+                        <li><a href="./#capabilities">Capabilities（できること）</a></li>
+                        <li><a href="./#concept">Concept（理念）</a></li>
+                        <li><a href="./#process">Process（制作の進め方）</a></li>
+                        <li><a href="about">About</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-nav">
                     <h3 class="footer-title">Contents</h3>
                     <ul>
-                        <li><a href="works.php">Works（事例一覧）</a></li>
-                        <li><a href="blog.php">Insights（ブログ）</a></li>
-                        <li><a href="contact.php">Contact（無料相談）</a></li>
+                        <li><a href="works">Works（事例一覧）</a></li>
+                        <li><a href="blog">Insights（ブログ）</a></li>
+                        <li><a href="contact">Contact（無料相談）</a></li>
                     </ul>
                 </div>
 

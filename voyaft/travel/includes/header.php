@@ -47,10 +47,10 @@ $page_title_text = isset($page_title) ? $page_title . ' - ' . $base_title : $bas
             </a>
 
             <div class="menu desktop-only">
-                <a href="index.php">Home</a>
-                <a href="blog.php">Journal</a>
-                <a href="about.php">About</a>
-                <a href="contact.php">Contact</a>
+                <a href="./">Home</a>
+                <a href="blog">Journal</a>
+                <a href="about">About</a>
+                <a href="contact">Contact</a>
             </div>
 
             <div class="mobile-toggle" onclick="toggleMenu()">
@@ -64,10 +64,10 @@ $page_title_text = isset($page_title) ? $page_title . ' - ' . $base_title : $bas
     <div class="mobile-menu-overlay" id="mobileMenu">
         <div class="mobile-menu-close" onclick="toggleMenu()">&times;</div>
         <div class="mobile-menu-links">
-            <a href="index.php">Home</a>
-            <a href="blog.php">Journal</a>
-            <a href="about.php">About</a>
-            <a href="contact.php">Contact</a>
+            <a href="./">Home</a>
+            <a href="blog">Journal</a>
+            <a href="about">About</a>
+            <a href="contact">Contact</a>
         </div>
     </div>
 

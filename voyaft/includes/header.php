@@ -34,7 +34,7 @@ $is_home = !empty($is_home_page);
     <header class="vh-header <?php echo $is_home ? '' : 'is-solid'; ?>" id="siteHeader">
         <div class="vh-header-inner">
             <h1 class="logo">
-                <a href="index.php" class="vh-logo-link">
+                <a href="./" class="vh-logo-link">
                     <img src="assets/images/base/logo.png" alt="VOYAFT" style="height: 34px; width: auto;">
                 </a>
             </h1>
@@ -45,12 +45,12 @@ $is_home = !empty($is_home_page);
 
             <nav class="vh-nav" id="nav">
                 <ul>
-                    <li><a href="index.php#capabilities">Capabilities</a></li>
-                    <li><a href="index.php#concept">Concept</a></li>
-                    <li><a href="works.php">Works</a></li>
-                    <li><a href="blog.php">Insights</a></li>
-                    <li><a href="about.php">About</a></li>
-                    <li><a href="contact.php" class="vh-nav-cta">Contact</a></li>
+                    <li><a href="./#capabilities">Capabilities</a></li>
+                    <li><a href="./#concept">Concept</a></li>
+                    <li><a href="works">Works</a></li>
+                    <li><a href="blog">Insights</a></li>
+                    <li><a href="about">About</a></li>
+                    <li><a href="contact" class="vh-nav-cta">Contact</a></li>
                 </ul>
             </nav>
         </div>

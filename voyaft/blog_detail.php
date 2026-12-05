@@ -293,9 +293,9 @@ $content = str_replace('../assets/', 'assets/', $post['content'] ?? '');
 <section class="vbd-hero">
     <div class="vbd-hero-inner">
         <div class="vbd-breadcrumb">
-            <a href="index.php">Home</a>
+            <a href="./">Home</a>
             <span>/</span>
-            <a href="blog.php">Insights</a>
+            <a href="blog">Insights</a>
             <span>/</span>
             <span>Article</span>
         </div>
@@ -327,7 +327,7 @@ $content = str_replace('../assets/', 'assets/', $post['content'] ?? '');
             <nav class="vbd-nav">
                 <div>
                     <?php if ($prevPost): ?>
-                        <a href="blog_detail.php?id=<?php echo urlencode($prevPost['id']); ?>" class="vbd-nav-card" style="display:block;">
+                        <a href="blog_detail?id=<?php echo urlencode($prevPost['id']); ?>" class="vbd-nav-card" style="display:block;">
                             <span class="vbd-nav-label"><i class="fas fa-arrow-left"></i> 前の記事</span>
                             <p class="vbd-nav-title"><?php echo htmlspecialchars($prevPost['title']); ?></p>
                         </a>
@@ -335,7 +335,7 @@ $content = str_replace('../assets/', 'assets/', $post['content'] ?? '');
                 </div>
                 <div>
                     <?php if ($nextPost): ?>
-                        <a href="blog_detail.php?id=<?php echo urlencode($nextPost['id']); ?>" class="vbd-nav-card next" style="display:block;">
+                        <a href="blog_detail?id=<?php echo urlencode($nextPost['id']); ?>" class="vbd-nav-card next" style="display:block;">
                             <span class="vbd-nav-label">次の記事 <i class="fas fa-arrow-right"></i></span>
                             <p class="vbd-nav-title"><?php echo htmlspecialchars($nextPost['title']); ?></p>
                         </a>
@@ -349,7 +349,7 @@ $content = str_replace('../assets/', 'assets/', $post['content'] ?? '');
                 <h3>関連する記事</h3>
                 <div class="vbd-related-list">
                     <?php foreach ($relatedPosts as $rel): ?>
-                        <a href="blog_detail.php?id=<?php echo urlencode($rel['id'] ?? ''); ?>" class="vbd-related-item">
+                        <a href="blog_detail?id=<?php echo urlencode($rel['id'] ?? ''); ?>" class="vbd-related-item">
                             <div>
                                 <span style="font-size:0.78rem; color:var(--vh-muted); margin-right:12px;"><?php echo htmlspecialchars($rel['date'] ?? ''); ?></span>
                                 <strong style="font-size:0.94rem; color:#0f172a;"><?php echo htmlspecialchars($rel['title'] ?? ''); ?></strong>
@@ -362,7 +362,7 @@ $content = str_replace('../assets/', 'assets/', $post['content'] ?? '');
         <?php endif; ?>
 
         <div class="vbd-back">
-            <a href="blog.php" class="vh-btn vh-btn-dark">
+            <a href="blog" class="vh-btn vh-btn-dark">
                 <i class="fas fa-th-large"></i> 記事一覧に戻る
             </a>
         </div>

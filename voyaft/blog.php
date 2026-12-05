@@ -281,7 +281,7 @@ require_once __DIR__ . '/includes/header.php';
 <main class="vb-main">
     <div class="container">
         <div class="vb-toolbar">
-            <form action="blog.php" method="get" class="vb-search-form">
+            <form action="blog" method="get" class="vb-search-form">
                 <input type="text" name="q" value="<?php echo htmlspecialchars($search_query); ?>" placeholder="キーワードで記事を検索...">
                 <?php if ($category_filter !== ''): ?>
                     <input type="hidden" name="cat" value="<?php echo htmlspecialchars($category_filter); ?>">
@@ -291,9 +291,9 @@ require_once __DIR__ . '/includes/header.php';
 
             <?php if (!empty($allCategories)): ?>
                 <div class="vb-cats">
-                    <a href="blog.php" class="vb-cat-pill <?php echo $category_filter === '' ? 'active' : ''; ?>">すべて</a>
+                    <a href="blog" class="vb-cat-pill <?php echo $category_filter === '' ? 'active' : ''; ?>">すべて</a>
                     <?php foreach ($allCategories as $cat): ?>
-                        <a href="blog.php?cat=<?php echo urlencode($cat); ?>" class="vb-cat-pill <?php echo $category_filter === $cat ? 'active' : ''; ?>">
+                        <a href="blog?cat=<?php echo urlencode($cat); ?>" class="vb-cat-pill <?php echo $category_filter === $cat ? 'active' : ''; ?>">
                             <?php echo htmlspecialchars($cat); ?>
                         </a>
                     <?php endforeach; ?>
@@ -304,7 +304,7 @@ require_once __DIR__ . '/includes/header.php';
         <?php if (empty($blogList)): ?>
             <div class="vb-empty">
                 <p style="margin-bottom: 18px;">条件に一致する記事が見つかりませんでした。</p>
-                <a href="blog.php" class="vh-btn vh-btn-dark">すべての記事を表示</a>
+                <a href="blog" class="vh-btn vh-btn-dark">すべての記事を表示</a>
             </div>
         <?php else: ?>
             <div class="vb-grid">
@@ -317,7 +317,7 @@ require_once __DIR__ . '/includes/header.php';
                         $excerpt = mb_substr($excerpt, 0, 110, 'UTF-8') . '...';
                     }
                     ?>
-                    <a href="blog_detail.php?id=<?php echo urlencode($blog['id'] ?? ''); ?>" class="vb-card">
+                    <a href="blog_detail?id=<?php echo urlencode($blog['id'] ?? ''); ?>" class="vb-card">
                         <div class="vb-thumb">
                             <?php if ($thumb !== ''): ?>
                                 <img src="<?php echo htmlspecialchars($thumb); ?>" alt="<?php echo htmlspecialchars($blog['title'] ?? ''); ?>" loading="lazy">

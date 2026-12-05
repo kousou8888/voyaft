@@ -82,7 +82,7 @@ require_once __DIR__ . '/includes/header.php';
             万が一届かない場合は、迷惑メールフォルダもあわせてご確認ください。
         </p>
 
-        <a href="index.php" class="vh-btn vh-btn-dark">
+        <a href="./" class="vh-btn vh-btn-dark">
             <i class="fas fa-home"></i> トップページへ戻る
         </a>
     </div>
