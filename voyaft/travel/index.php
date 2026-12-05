@@ -38,7 +38,9 @@ include 'includes/header.php';
                 ?>
                 <div class="hero-item <?php echo $index === 0 ? 'active' : ''; ?>">
                     <?php if ($item['type'] === 'video'): ?>
-                        <video src="<?php echo htmlspecialchars($item['url']); ?>" autoplay loop muted playsinline></video>
+                        <video autoplay loop muted playsinline webkit-playsinline preload="auto">
+                            <source src="<?php echo htmlspecialchars($item['url']); ?>" type="video/mp4">
+                        </video>
                     <?php else: ?>
                         <img src="<?php echo htmlspecialchars($item['url']); ?>" alt="hero">
                     <?php endif; ?>
@@ -162,7 +164,16 @@ include 'includes/header.php';
     </div>
 
     <script>
-        // Hero Slider
+        // Hero Slider & Video Autoplay Guarantee
+        document.querySelectorAll('.hero-item video').forEach(function(v) {
+            v.muted = true;
+            v.playsInline = true;
+            var p = v.play();
+            if (p !== undefined) {
+                p.catch(function() {});
+            }
+        });
+
         const slides = document.querySelectorAll('.hero-item');
         let currentSlide = 0;
         if(slides.length > 1){
