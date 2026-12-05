@@ -27,6 +27,7 @@ jobs:
             --exclude='.DS_Store' \
             --exclude='secrets.php' \
             --exclude='local_paths.php' \
+            --exclude='.htpasswd' \
             ./config/ "${{ secrets.SAKURA_USER }}@${{ secrets.SAKURA_HOST }}:/home/${{ secrets.SAKURA_USER }}/config/"
 
       - name: Sync public files (voyaft/) to Sakura Staging (www/staging/)
@@ -36,6 +37,8 @@ jobs:
             --exclude='.htaccess' \
             --exclude='.htaccess.staging' \
             --exclude='.htpasswd' \
+            --exclude='admin/.htaccess' \
+            --exclude='admin/.htaccess.sample' \
             --filter='protect /assets/images/***' \
             --filter='protect /assets/models/***' \
             --filter='protect /travel/assets/images/***' \

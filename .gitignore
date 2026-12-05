@@ -13,6 +13,8 @@ npm-debug.log*
 .env.*
 config/secrets.php
 config/local_paths.php
+config/.htpasswd
+voyaft/admin/.htaccess
 data/
 _no_upload/
 

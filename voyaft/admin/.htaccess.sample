@@ -1,0 +1,12 @@
+# ==========================================
+# VOYAFT 管理画面（admin/）用 Basic認証 .htaccess
+# ==========================================
+# 使い方:
+# 1. さくらのサーバー上で www の外（/home/<アカウント>/config/.htpasswd）にパスワードファイルを作成
+# 2. 本ファイルを admin/.htaccess として配置し、<アカウント名> を実際のアカウント名に書き換えてください。
+#    （※ admin/.htaccess と config/.htpasswd は自動デプロイの除外対象として保護済みです）
+
+AuthType Basic
+AuthName "VOYAFT Admin Area"
+AuthUserFile /home/<アカウント名>/config/.htpasswd
+Require valid-user
