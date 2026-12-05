@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2419"/>
+      <stop offset="55%" stop-color="#173826"/>
+      <stop offset="100%" stop-color="#0a1610"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#f3e5ab"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#2e6f40" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0f2419" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- Subtle Japanese lattice lines -->
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="750"/>
+    <line x1="1120" y1="0" x2="1120" y2="750"/>
+    <line x1="0" y1="80" x2="1200" y2="80"/>
+    <line x1="0" y1="670" x2="1200" y2="670"/>
+  </g>
+
+  <!-- Browser mockup frame -->
+  <rect x="130" y="110" width="940" height="530" rx="18" fill="#0b1711" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="130" y="110" width="940" height="42" rx="18" fill="#13291e"/>
+  <circle cx="160" cy="131" r="6" fill="#ef4444" fill-opacity="0.7"/>
+  <circle cx="180" cy="131" r="6" fill="#f59e0b" fill-opacity="0.7"/>
+  <circle cx="200" cy="131" r="6" fill="#10b981" fill-opacity="0.7"/>
+  <rect x="380" y="120" width="440" height="22" rx="11" fill="#0b1711"/>
+  <text x="600" y="135" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12" letter-spacing="1">https://takakuraen.net/</text>
+
+  <!-- Main typography inside mockup -->
+  <text x="600" y="255" text-anchor="middle" fill="url(#gold)" font-family="Inter, sans-serif" font-size="14" font-weight="600" letter-spacing="5">EST. 1926  /  OITA JAPANESE TEA</text>
+  <text x="600" y="340" text-anchor="middle" fill="#ffffff" font-family="'Hiragino Mincho ProN', 'Yu Mincho', serif" font-size="60" font-weight="600" letter-spacing="12">お茶の髙倉園</text>
+  <line x1="520" y1="376" x2="680" y2="376" stroke="url(#gold)" stroke-width="1.5"/>
+  <text x="600" y="422" text-anchor="middle" fill="#cbd5e1" font-family="'Noto Sans JP', sans-serif" font-size="20" letter-spacing="3">公式サイト &amp; オンラインストア構築</text>
+
+  <!-- Feature pills -->
+  <g font-family="Inter, 'Noto Sans JP', sans-serif" font-size="13" font-weight="600">
+    <rect x="245" y="485" width="165" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#d4af37" stroke-opacity="0.4"/>
+    <text x="327" y="508" text-anchor="middle" fill="#f3e5ab">Stripe EC決済</text>
+
+    <rect x="430" y="485" width="165" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#d4af37" stroke-opacity="0.4"/>
+    <text x="512" y="508" text-anchor="middle" fill="#f3e5ab">会員・注文管理</text>
+
+    <rect x="615" y="485" width="165" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#d4af37" stroke-opacity="0.4"/>
+    <text x="697" y="508" text-anchor="middle" fill="#f3e5ab">軽量JSON CMS</text>
+
+    <rect x="800" y="485" width="155" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#d4af37" stroke-opacity="0.4"/>
+    <text x="877" y="508" text-anchor="middle" fill="#f3e5ab">豊八特設LP</text>
+  </g>
+</svg>
