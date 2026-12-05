@@ -1,31 +1,23 @@
 <?php
-// blog.php
-
-// 共通ヘッダー読み込み
-include 'includes/header.php';
-
-// ==========================================
-// 1. データ読み込み & ロジック
-// ==========================================
+// voyaft/blog.php - Insights / ノウハウ・記事一覧
 require_once __DIR__ . '/includes/bootstrap.php';
+
 $jsonFile = PORTFOLIO_DATA_DIR . '/blog.json';
 $blogList = [];
 $allCategories = [];
 
 if (file_exists($jsonFile)) {
-    $blogList = json_decode(file_get_contents($jsonFile), true);
-    if (!$blogList) $blogList = [];
+    $blogList = json_decode(file_get_contents($jsonFile), true) ?: [];
 
-    // 日付順（新しい順）に並び替え
+    // 日付順（新しい順）
     usort($blogList, function($a, $b) {
-        return strtotime($b['date']) - strtotime($a['date']);
+        return strtotime($b['date'] ?? '1970-01-01') - strtotime($a['date'] ?? '1970-01-01');
     });
-    
-    // 全カテゴリをカンマ区切りで分解して収集
+
+    // 全カテゴリ収集
     foreach ($blogList as $blog) {
         if (!empty($blog['category'])) {
-            $cats = explode(',', $blog['category']);
-            foreach ($cats as $c) {
+            foreach (explode(',', $blog['category']) as $c) {
                 $trimmed = trim($c);
                 if ($trimmed !== '') {
                     $allCategories[] = $trimmed;
@@ -37,345 +29,321 @@ if (file_exists($jsonFile)) {
     sort($allCategories);
 }
 
-// ==========================================
-// 2. 検索 & カテゴリ絞り込み処理
-// ==========================================
-$search_query = isset($_GET['q']) ? trim($_GET['q']) : '';
-$category_filter = isset($_GET['cat']) ? $_GET['cat'] : '';
+// 検索 & カテゴリ絞り込み
+$search_query    = isset($_GET['q']) ? trim($_GET['q']) : '';
+$category_filter = isset($_GET['cat']) ? trim($_GET['cat']) : '';
 
 if ($search_query !== '' || $category_filter !== '') {
     $blogList = array_filter($blogList, function($blog) use ($search_query, $category_filter) {
-        // カテゴリ判定
         if ($category_filter !== '') {
             if (empty($blog['category'])) return false;
-            // カンマ区切りに対応して検索
             $cats = array_map('trim', explode(',', $blog['category']));
-            if (!in_array($category_filter, $cats)) {
-                return false;
-            }
+            if (!in_array($category_filter, $cats, true)) return false;
         }
-        
-        // キーワード検索判定 (タイトル or 本文)
         if ($search_query !== '') {
-            $content_text = strip_tags($blog['content']);
+            $content_text = strip_tags($blog['content'] ?? '');
             if (
-                stripos($blog['title'], $search_query) === false &&
+                stripos($blog['title'] ?? '', $search_query) === false &&
                 stripos($content_text, $search_query) === false
             ) {
                 return false;
             }
         }
-        
         return true;
     });
 }
+
+$page_title = 'Insights';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
-<section class="blog-hero">
-    <div class="container js-fade">
-        <h2 class="hero-title">Blog & News</h2>
-        <p class="hero-subtitle">Design, Engineering, and Thoughts.</p>
+<style>
+    .vb-hero {
+        background: linear-gradient(135deg, #070b14 0%, #0f172a 60%, #1e293b 100%);
+        color: #ffffff;
+        padding: 88px 24px 68px;
+        text-align: center;
+    }
+    .vb-eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #38bdf8;
+        margin-bottom: 10px;
+    }
+    .vb-hero h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0 0 12px;
+        color: #ffffff;
+    }
+    .vb-hero p {
+        color: #cbd5e1;
+        font-size: 0.98rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    .vb-main {
+        padding: 56px 0 96px;
+        background: var(--vh-bg-light);
+    }
+    .vb-toolbar {
+        background: #ffffff;
+        border: 1px solid var(--vh-border);
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin-bottom: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .vb-search-form {
+        display: flex;
+        gap: 10px;
+        max-width: 480px;
+        width: 100%;
+    }
+    .vb-search-form input[type="text"] {
+        flex: 1;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid #cbd5e1;
+        font-size: 0.92rem;
+        background: #f8fafc;
+        color: #0f172a;
+    }
+    .vb-search-form input[type="text"]:focus {
+        outline: none;
+        border-color: var(--vh-primary);
+        background: #ffffff;
+    }
+    .vb-search-btn {
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: none;
+        background: #0f172a;
+        color: #ffffff;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.18s ease;
+    }
+    .vb-search-btn:hover { background: var(--vh-primary); }
+    .vb-cats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .vb-cat-pill {
+        padding: 6px 15px;
+        border-radius: 999px;
+        border: 1px solid var(--vh-border);
+        background: #f8fafc;
+        color: var(--vh-muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.18s ease;
+    }
+    .vb-cat-pill:hover {
+        border-color: var(--vh-primary);
+        color: var(--vh-primary);
+    }
+    .vb-cat-pill.active {
+        background: #0f172a;
+        border-color: #0f172a;
+        color: #ffffff;
+    }
+    .vb-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+    }
+    .vb-card {
+        background: #ffffff;
+        border: 1px solid var(--vh-border);
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .vb-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(79, 70, 229, 0.35);
+        box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+    }
+    .vb-thumb {
+        aspect-ratio: 16 / 9;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        overflow: hidden;
+        position: relative;
+    }
+    .vb-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.45s ease;
+    }
+    .vb-card:hover .vb-thumb img { transform: scale(1.04); }
+    .vb-thumb-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.25);
+        font-size: 2.2rem;
+    }
+    .vb-body {
+        padding: 22px 24px 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    .vb-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+    .vb-date {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--vh-muted);
+    }
+    .vb-badge {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: rgba(79, 70, 229, 0.1);
+        color: var(--vh-primary);
+    }
+    .vb-title {
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.5;
+        color: #0f172a;
+        margin: 0 0 10px;
+    }
+    .vb-excerpt {
+        font-size: 0.86rem;
+        color: var(--vh-muted);
+        line-height: 1.7;
+        margin: 0 0 18px;
+        flex: 1;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .vb-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 14px;
+        border-top: 1px solid #f1f5f9;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--vh-primary);
+    }
+    .vb-empty {
+        text-align: center;
+        padding: 64px 24px;
+        background: #ffffff;
+        border: 1px solid var(--vh-border);
+        border-radius: 18px;
+        color: var(--vh-muted);
+    }
+    @media (max-width: 992px) {
+        .vb-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+        .vb-grid { grid-template-columns: 1fr; }
+    }
+</style>
+
+<section class="vb-hero">
+    <div class="container">
+        <span class="vb-eyebrow">Insights &amp; Articles</span>
+        <h2>ノウハウ・記事発信</h2>
+        <p>Web設計・EC構築・セキュリティ・運用改善に関する実践的な知見を発信しています。</p>
     </div>
 </section>
 
-<section class="blog-filter-section">
-    <div class="container narrow">
-        <div class="filter-wrapper">
-            
-            <form action="blog.php" method="get" class="search-form">
-                <input type="text" name="q" value="<?php echo htmlspecialchars($search_query); ?>" placeholder="Search keywords...">
-                <?php if ($category_filter): ?>
+<main class="vb-main">
+    <div class="container">
+        <div class="vb-toolbar">
+            <form action="blog.php" method="get" class="vb-search-form">
+                <input type="text" name="q" value="<?php echo htmlspecialchars($search_query); ?>" placeholder="キーワードで記事を検索...">
+                <?php if ($category_filter !== ''): ?>
                     <input type="hidden" name="cat" value="<?php echo htmlspecialchars($category_filter); ?>">
                 <?php endif; ?>
-                <button type="submit"><i class="fas fa-search"></i></button>
+                <button type="submit" class="vb-search-btn"><i class="fas fa-search"></i> 検索</button>
             </form>
 
-            <div class="category-list">
-                <a href="blog.php" class="cat-tag <?php echo $category_filter === '' ? 'active' : ''; ?>">All</a>
-                <?php foreach ($allCategories as $cat): ?>
-                    <a href="blog.php?cat=<?php echo urlencode($cat); ?>" class="cat-tag <?php echo $category_filter === $cat ? 'active' : ''; ?>">
-                        <?php echo htmlspecialchars($cat); ?>
-                    </a>
-                <?php endforeach; ?>
-            </div>
+            <?php if (!empty($allCategories)): ?>
+                <div class="vb-cats">
+                    <a href="blog.php" class="vb-cat-pill <?php echo $category_filter === '' ? 'active' : ''; ?>">すべて</a>
+                    <?php foreach ($allCategories as $cat): ?>
+                        <a href="blog.php?cat=<?php echo urlencode($cat); ?>" class="vb-cat-pill <?php echo $category_filter === $cat ? 'active' : ''; ?>">
+                            <?php echo htmlspecialchars($cat); ?>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
-    </div>
-</section>
 
-<section class="blog-archive-section">
-    <div class="container narrow">
-        
         <?php if (empty($blogList)): ?>
-            <div class="no-result js-fade">
-                <p>記事が見つかりませんでした。</p>
-                <a href="blog.php" class="btn-back">全記事を表示</a>
+            <div class="vb-empty">
+                <p style="margin-bottom: 18px;">条件に一致する記事が見つかりませんでした。</p>
+                <a href="blog.php" class="vh-btn vh-btn-dark">すべての記事を表示</a>
             </div>
         <?php else: ?>
-            <div class="archive-list">
-                <?php foreach ($blogList as $index => $blog): ?>
-                    <article class="archive-item js-fade" style="transition-delay: <?php echo $index * 0.1; ?>s;">
-                        <a href="blog_detail.php?id=<?php echo $blog['id']; ?>" class="archive-link">
-                            
-                            <div class="archive-header">
-                                <time class="archive-date"><?php echo htmlspecialchars($blog['date']); ?></time>
-                                <div class="badges">
-                                    <?php if (!empty($blog['is_recommend'])): ?>
-                                        <span class="badge rec-badge"><i class="fas fa-star"></i> Recommended</span>
-                                    <?php endif; ?>
-                                    
-                                    <?php 
-                                    if (!empty($blog['category'])):
-                                        $cats = explode(',', $blog['category']);
-                                        foreach ($cats as $cat):
-                                            $cat = trim($cat);
-                                            if($cat === '') continue;
-                                    ?>
-                                        <span class="badge cat-badge"><?php echo htmlspecialchars($cat); ?></span>
-                                    <?php 
-                                        endforeach;
-                                    endif; 
-                                    ?>
-                                </div>
+            <div class="vb-grid">
+                <?php foreach ($blogList as $blog): ?>
+                    <?php
+                    $thumb = !empty($blog['thumbnail']) ? str_replace('../assets/', 'assets/', $blog['thumbnail']) : '';
+                    $cats  = array_filter(array_map('trim', explode(',', $blog['category'] ?? '')));
+                    $excerpt = trim(preg_replace('/\s+/', ' ', strip_tags($blog['content'] ?? '')));
+                    if (mb_strlen($excerpt, 'UTF-8') > 110) {
+                        $excerpt = mb_substr($excerpt, 0, 110, 'UTF-8') . '...';
+                    }
+                    ?>
+                    <a href="blog_detail.php?id=<?php echo urlencode($blog['id'] ?? ''); ?>" class="vb-card">
+                        <div class="vb-thumb">
+                            <?php if ($thumb !== ''): ?>
+                                <img src="<?php echo htmlspecialchars($thumb); ?>" alt="<?php echo htmlspecialchars($blog['title'] ?? ''); ?>" loading="lazy">
+                            <?php else: ?>
+                                <div class="vb-thumb-placeholder"><i class="fas fa-pen-nib"></i></div>
+                            <?php endif; ?>
+                        </div>
+                        <div class="vb-body">
+                            <div class="vb-meta">
+                                <time class="vb-date"><?php echo htmlspecialchars($blog['date'] ?? ''); ?></time>
+                                <?php foreach (array_slice($cats, 0, 2) as $c): ?>
+                                    <span class="vb-badge"><?php echo htmlspecialchars($c); ?></span>
+                                <?php endforeach; ?>
                             </div>
-
-                            <h3 class="archive-title"><?php echo htmlspecialchars($blog['title']); ?></h3>
-                            
-                            <div class="archive-arrow">
-                                <span class="text">Read More</span>
-                                <span class="icon">→</span>
+                            <h3 class="vb-title"><?php echo htmlspecialchars($blog['title'] ?? ''); ?></h3>
+                            <p class="vb-excerpt"><?php echo htmlspecialchars($excerpt); ?></p>
+                            <div class="vb-foot">
+                                <span>記事を読む</span>
+                                <i class="fas fa-arrow-right"></i>
                             </div>
-                        </a>
-                    </article>
+                        </div>
+                    </a>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
     </div>
-</section>
+</main>
 
-<style>
-/* --- 変数定義 (style.cssと連動) --- */
-:root {
-    --primary-color: #0F2C25;
-    --accent-color: #C5A059;
-    --text-color: #333;
-    --bg-color: #F9F9F9;
-    --white: #ffffff;
-}
-
-/* --- Hero Area --- */
-.blog-hero {
-    background-color: var(--primary-color);
-    color: var(--white);
-    padding: 120px 0 80px;
-    text-align: center;
-    position: relative;
-}
-/* コンセプトであるゴールドのライン */
-.blog-hero::after {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 3px;
-    background-color: var(--accent-color);
-    margin: 20px auto 0;
-}
-.hero-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 2.5rem;
-    margin: 0;
-    letter-spacing: 0.1em;
-}
-.hero-subtitle {
-    margin-top: 10px;
-    font-size: 0.9rem;
-    opacity: 0.8;
-}
-
-/* --- Filter Section (Sticky) --- */
-.blog-filter-section {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255, 255, 255, 0.95); /* 半透明の白 */
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid #eee;
-    padding: 20px 0;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-}
-
-.narrow { max-width: 800px; margin: 0 auto; }
-
-.filter-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    align-items: center;
-}
-
-/* 検索フォーム */
-.search-form {
-    display: flex;
-    width: 100%;
-    max-width: 500px;
-    border-bottom: 1px solid #ddd;
-    transition: 0.3s;
-}
-.search-form:focus-within {
-    border-color: var(--primary-color);
-}
-.search-form input {
-    flex: 1;
-    border: none;
-    padding: 10px;
-    font-size: 1rem;
-    background: transparent;
-    outline: none;
-}
-.search-form button {
-    background: transparent;
-    border: none;
-    color: var(--primary-color);
-    cursor: pointer;
-    font-size: 1.1rem;
-}
-
-/* カテゴリタグ */
-.category-list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-}
-.cat-tag {
-    display: inline-block;
-    padding: 6px 16px;
-    border: 1px solid var(--primary-color);
-    border-radius: 20px;
-    color: var(--primary-color);
-    text-decoration: none;
-    font-size: 0.85rem;
-    transition: all 0.3s;
-    font-family: 'Montserrat', sans-serif;
-}
-.cat-tag:hover, .cat-tag.active {
-    background: var(--primary-color);
-    color: var(--white);
-}
-
-/* --- Archive List --- */
-.blog-archive-section {
-    padding: 60px 0 100px;
-    background-color: var(--bg-color);
-    min-height: 60vh;
-}
-
-.archive-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.archive-item {
-    background: var(--white);
-    border-radius: 4px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
-    transition: transform 0.3s, box-shadow 0.3s;
-    position: relative;
-    overflow: hidden;
-    /* 左側のアクセントライン (Logic) */
-    border-left: 4px solid transparent; 
-}
-
-.archive-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-    border-left-color: var(--accent-color); /* ホバーでゴールドに */
-}
-
-.archive-link {
-    display: block;
-    padding: 30px;
-    text-decoration: none;
-    color: var(--text-color);
-}
-
-.archive-header {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 10px;
-}
-
-.archive-date {
-    font-family: 'Montserrat', sans-serif;
-    color: #888;
-    font-size: 0.9rem;
-}
-
-.badges { display: flex; gap: 8px; flex-wrap: wrap; }
-.badge {
-    padding: 3px 10px;
-    font-size: 0.75rem;
-    border-radius: 4px;
-    font-weight: 600;
-}
-.rec-badge {
-    background: var(--accent-color);
-    color: var(--white);
-}
-.cat-badge {
-    background: #eee;
-    color: #666;
-}
-
-.archive-title {
-    font-size: 1.4rem;
-    margin: 0 0 20px;
-    line-height: 1.5;
-    transition: color 0.3s;
-}
-.archive-item:hover .archive-title {
-    color: var(--primary-color);
-}
-
-.archive-arrow {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    color: var(--primary-color);
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.archive-arrow .icon {
-    transition: transform 0.3s;
-}
-.archive-item:hover .archive-arrow .icon {
-    transform: translateX(5px);
-}
-
-/* アニメーション用クラス（JSで制御する場合は不要だが念のため定義） */
-.js-fade {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.8s, transform 0.8s;
-}
-.js-fade.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* No Result */
-.no-result { text-align: center; padding: 50px; color: #666; }
-
-/* SP対応 */
-@media (max-width: 768px) {
-    .hero-title { font-size: 2rem; }
-    .filter-wrapper { gap: 20px; }
-    .archive-header { flex-direction: column; align-items: flex-start; gap: 5px; }
-    .archive-title { font-size: 1.2rem; }
-}
-</style>
-
-<?php include 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
