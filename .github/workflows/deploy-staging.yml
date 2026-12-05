@@ -36,4 +36,7 @@ jobs:
             --exclude='.htaccess' \
             --exclude='.htaccess.staging' \
             --exclude='.htpasswd' \
+            --filter='protect /assets/images/***' \
+            --filter='protect /assets/models/***' \
+            --filter='protect /travel/assets/images/***' \
             ./voyaft/ "${{ secrets.SAKURA_USER }}@${{ secrets.SAKURA_HOST }}:${{ secrets.SAKURA_STAGING_PATH }}"
